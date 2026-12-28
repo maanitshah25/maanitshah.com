@@ -19,7 +19,7 @@ const Hero = () => (
 
     <div>
       <p className="text-sm font-medium text-muted md:text-base">Hey, I&apos;m Maanit Shah</p>
-      <h1 className="mt-3 text-balance font-display text-[2rem] font-medium leading-[1.12] tracking-tight text-text sm:text-5xl md:text-4xl lg:text-[3.25rem]">
+      <h1 className="mt-3 text-balance font-display text-[2rem] font-medium leading-[1.12] tracking-tight text-text sm:text-[3rem] md:text-[2.25rem] lg:text-[3.25rem]">
         Software engineer building <span className="whitespace-nowrap text-accent">AI products</span> — from local LLM
         agents to <span className="whitespace-nowrap">athlete-performance</span> tools.
       </h1>
