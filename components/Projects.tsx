@@ -7,9 +7,9 @@ import DemoStage from "./DemoStage";
 import StudySpaceDemo from "./demos/StudySpaceDemo";
 import SignalDemo from "./demos/SignalDemo";
 import FomoDemo from "./demos/FomoDemo";
-import StudySpace from "../public/studyspace-new.png";
-import Marketplace from "../public/Marketplace.png";
-import FOMO from "../public/fomo-new.png";
+import StudySpace from "../public/studyspace-new.webp";
+import Marketplace from "../public/Marketplace.webp";
+import FOMO from "../public/fomo-new.webp";
 import Signal from "../public/Signal.png";
 
 type Status = "Live" | "Completed" | "Building";
