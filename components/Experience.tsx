@@ -102,7 +102,7 @@ const Experience = () => {
           </div>
         </div>
         <p className="mb-3 text-sm md:text-base leading-relaxed">
-          Built the core of StenoStudy, an <span className="font-semibold">AI lecture-summarization tool</span> for a UC Davis professor that turned recorded 
+          Built the core of StenoStudy, an <span className="font-semibold">AI lecture-summarization tool</span> that turned recorded 
           lectures into structured notes. The product was <span className="font-semibold">later acquired by CourseAssist.</span>
         </p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-black/70 dark:text-white/70">

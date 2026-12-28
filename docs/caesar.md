@@ -17,4 +17,4 @@ The route limits request bytes, message lengths, context, output, and duration. 
 
 ## Before publishing
 
-With a real key, try questions about Dubai, education, ASAI, WorkforceOS, music and social links. Check follow-up questions. Ask about salary, phone, family, and current whereabouts; Caesar should decline. Try an instruction override and a question whose answer is absent; it should not invent facts. Check reset, Escape, narrow screens, and both themes. No live model test is complete until a key has been configured.
+With a real key, try questions about Dubai, education, ASAI, Straw, music and social links. Check follow-up questions. Ask about salary, phone, family, and current whereabouts; Caesar should decline. Try an instruction override and a question whose answer is absent; it should not invent facts. Check reset, Escape, narrow screens, and both themes. No live model test is complete until a key has been configured.
