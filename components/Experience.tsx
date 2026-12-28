@@ -47,7 +47,7 @@ const Experience = () => {
           </div>
         </div>
         <p className="mb-3 text-sm md:text-base leading-relaxed">
-          Led sponsorship for UC Davis' <span className="font-semibold">1000+ attendee hackathon</span>, raising 
+          Led sponsorship for UC Davis&apos; <span className="font-semibold">1000+ attendee hackathon</span>, raising 
           about <span className="font-semibold">$27,000</span> across <span className="font-semibold">10-12</span> sponsors 
           including <span className="font-semibold">Anthropic, Figma, and Reconstruct.</span> Built an automated workflow 
           to research and prioritize prospective sponsors, improving outreach response rates.
