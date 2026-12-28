@@ -36,7 +36,7 @@ const Experience = () => {
 
       <Reveal className="mb-10 max-w-3xl text-text">
         <div className="flex items-center mb-3">
-          <Image src={HackDavis} alt="" className="h-11 w-11 mr-3 rounded-full object-cover" />
+          <Image src={HackDavis} alt="" sizes="44px" className="h-11 w-11 mr-3 rounded-full object-cover" />
           <div>
             <h3 className="font-display text-xl font-medium">HackDavis</h3>
             <p className="text-sm text-muted">Director</p>
@@ -62,7 +62,7 @@ const Experience = () => {
 
       <Reveal className="mb-10 max-w-3xl text-text">
         <div className="flex items-center mb-3">
-          <Image src={AiSummit} alt="" className="h-11 w-11 mr-3 rounded-full object-cover" />
+          <Image src={AiSummit} alt="" sizes="44px" className="h-11 w-11 mr-3 rounded-full object-cover" />
           <div>
             <h3 className="font-display text-xl font-medium">TechEquity</h3>
             <p className="text-sm text-muted">AI Systems Engineer</p>
@@ -90,7 +90,7 @@ const Experience = () => {
 
       <Reveal className="mb-10 max-w-3xl text-text">
         <div className="flex items-center mb-3">
-          <Image src={Icarus} alt="" className="h-11 w-11 mr-3 rounded-full object-cover" />
+          <Image src={Icarus} alt="" sizes="44px" className="h-11 w-11 mr-3 rounded-full object-cover" />
           <div>
             <h3 className="font-display text-xl font-medium">Icarus Development</h3>
             <p className="text-sm text-muted">Software Developer Intern</p>
@@ -114,7 +114,7 @@ const Experience = () => {
 
       <Reveal className="max-w-3xl text-text">
         <div className="flex items-center mb-3">
-          <Image src={GDSC} alt="" className="h-11 w-11 mr-3 rounded-full object-cover" />
+          <Image src={GDSC} alt="" sizes="44px" className="h-11 w-11 mr-3 rounded-full object-cover" />
           <div>
             <h3 className="font-display text-xl font-medium">Google Developer Student Club</h3>
             <p className="text-sm text-muted">Technical Lead</p>

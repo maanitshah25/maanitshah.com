@@ -167,7 +167,7 @@
   --caesar-inset: #eae7e0;
   --caesar-hover: #e2ded5;
   --caesar-text: #292824;
-  --caesar-muted: #77746d;
+  --caesar-muted: #625f58;
   --caesar-line: #29282414;
   position: fixed;
   bottom: max(20px, env(safe-area-inset-bottom));

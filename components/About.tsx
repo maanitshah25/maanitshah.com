@@ -11,7 +11,6 @@ import Bungee from "../public/bungee.jpg";
 
 type Photo = { image: StaticImageData; caption: string; alt: string; position?: string };
 
-// Captions only say what each photo shows.
 const PHOTOS: Photo[] = [
   {
     image: VietnamMountains,
@@ -26,8 +25,8 @@ const PHOTOS: Photo[] = [
   },
   {
     image: ClusterWin,
-    caption: "A medal, flowers and a card",
-    alt: "Maanit sitting with a gold medal around his neck, reading a card and holding a bouquet",
+    caption: "Won the Cluster Cup with my COSMOS mentees, then read their card",
+    alt: "Maanit wearing a gold medal and holding a bouquet, reading a card from the COSMOS Cluster 13 students he mentored at UC Davis",
     position: "50% 70%",
   },
   {

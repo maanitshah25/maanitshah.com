@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Newsreader } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 import { ThemeProvider } from "@/context/ThemeContext";
 import CaesarChat from "@/components/CaesarChat";
 import { Analytics } from "@vercel/analytics/next";
@@ -13,17 +14,17 @@ const display = Newsreader({
   variable: "--font-display",
 });
 
-const title = "Maanit Shah | Software Engineer";
+const title = "Maanit Shah | Software Engineer building AI products";
 const description =
-  "Maanit Shah is a software engineer building AI products. UC Davis Computer Science '26, based in the Bay Area.";
+  "Software engineer building AI products, from local LLM agents to athlete-performance tools. UC Davis Computer Science '26, open to roles from January 2027.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://maanitshah.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title,
   description,
   alternates: { canonical: "/" },
   openGraph: { type: "website", url: "/", siteName: "Maanit Shah", title, description },
-  twitter: { card: "summary", title, description },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({
