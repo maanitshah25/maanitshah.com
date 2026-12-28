@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint --ext .js,.jsx,.ts,.tsx app components context lib"
+    "lint": "eslint --ext .js,.jsx,.ts,.tsx app components context lib",
+    "test": "node --test lib/*.test.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

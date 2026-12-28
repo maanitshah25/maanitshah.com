@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { FiArrowUp, FiMessageCircle, FiRefreshCw, FiX } from "react-icons/fi";
+import { CAESAR_OPEN_EVENT } from "@/lib/caesar-events";
 
 type Message = { role: "user" | "assistant"; content: string };
 const suggestions = ["What is Maanit currently working on?", "Where did Maanit grow up?", "What is Maanit passionate about?"];
@@ -37,6 +38,28 @@ export default function CaesarChat() {
     if (open && logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
   }, [messages, busy, error, open]);
   useEffect(() => () => pending.current?.abort(), []);
+  useEffect(() => {
+    let frame = 0;
+    // The panel can't take focus until its opening transition has begun, so
+    // try once per frame for up to about half a second.
+    const focusInput = (tries: number) => {
+      const field = inputRef.current;
+      field?.focus({ preventScroll: true });
+      if (field && document.activeElement !== field && tries > 0) {
+        frame = requestAnimationFrame(() => focusInput(tries - 1));
+      }
+    };
+    const openFromPage = () => {
+      setOpen(true);
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => focusInput(30));
+    };
+    window.addEventListener(CAESAR_OPEN_EVENT, openFromPage);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener(CAESAR_OPEN_EVENT, openFromPage);
+    };
+  }, []);
 
   function close() {
     setOpen(false);

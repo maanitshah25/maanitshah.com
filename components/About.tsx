@@ -15,14 +15,20 @@ const About = () => {
       <Reveal className="grid md:grid-cols-2 gap-10 items-start">
         <div className="space-y-4 text-base leading-relaxed text-text">
           <p>
-            I&apos;m a Computer Science student at UC Davis, minoring in Technology
-            Management, who likes turning ideas into shipped products. I&apos;ve led
-            sponsorship for a 1,000+ person hackathon at{" "}
-            <span className="font-semibold">HackDavis</span>, engineered a local
-            LLM agent stack at{" "}
-            <span className="font-semibold">Tech Equity&apos;s AI Summit</span>, and
-            built the core of StenoStudy at{" "}
-            <span className="font-semibold">Icarus Development</span> and a lot more.
+            I&apos;m a software engineer in the Bay Area who likes turning ideas into shipped
+            products. I graduated from UC Davis in December 2026 with a B.S. in Computer Science
+            and a minor in Technology Management.
+          </p>
+          <p>
+            Most of what I build is AI. At <span className="font-semibold">TechEquity</span>, I
+            work on local LLM agents. <span className="font-semibold">Signal</span>, my Chrome
+            extension powered by TinyFish agents, has 10 live users.{" "}
+            <span className="font-semibold">ASAI</span> is an athlete-performance platform I&apos;m
+            building, currently piloting with track &amp; football teams and test athletes.
+          </p>
+          <p>
+            I also led sponsorship for <span className="font-semibold">HackDavis</span>, a hackathon
+            with 1,000+ attendees, and raised about $27,000.
           </p>
           <p>
             Outside of code, I&apos;m usually on a soccer or cricket field, at the

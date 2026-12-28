@@ -40,8 +40,22 @@
 }
 
 @layer components {
+  .btn-outline,
+  .btn-solid,
+  .btn-interactive {
+    @apply inline-flex items-center justify-center rounded-full border px-4 py-2 text-sm font-medium transition duration-200;
+  }
+
   .btn-outline {
-    @apply inline-flex items-center justify-center rounded-full border border-line px-4 py-2 text-sm font-medium text-text transition-colors duration-200 hover:border-muted hover:bg-surface;
+    @apply border-line text-text hover:border-muted hover:bg-surface;
+  }
+
+  .btn-solid {
+    @apply border-transparent bg-accent-solid text-white hover:brightness-90;
+  }
+
+  .btn-interactive {
+    @apply border-interactive text-interactive hover:bg-surface;
   }
 }
 
@@ -61,21 +75,6 @@
     opacity: 1;
     transform: none;
   }
-}
-
-@keyframes fadeSlide {
-  0% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-slide {
-  animation: fadeSlide 0.4s ease-out;
 }
 
 .carousel {

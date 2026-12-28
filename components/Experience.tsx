@@ -25,7 +25,7 @@ const Experience = () => {
           LinkedIn →
         </a>
         <a
-          href="https://drive.google.com/file/d/182eA__rtt7ejO7Np5k-r9Utglibu_Md8/view?usp=sharing"
+          href="/resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
           className="btn-outline"

@@ -56,7 +56,7 @@ const Navbar = () => {
         <div className="flex items-center gap-1 md:gap-3">
           <ThemeToggle />
           <a
-            href="https://drive.google.com/file/d/182eA__rtt7ejO7Np5k-r9Utglibu_Md8/view?usp=sharing"
+            href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-outline"
