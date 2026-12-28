@@ -189,16 +189,7 @@
   padding: 12px;
   border-bottom: 1px solid var(--caesar-line);
 }
-.caesar-avatar {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--caesar-inset);
-  font-size: 14px;
-  font-weight: 500;
-}
+.caesar-avatar { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; }
 .caesar-heading { flex: 1; }
 .caesar-heading h2 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -.2px; }
 .caesar-heading p { margin: 0; color: var(--caesar-muted); font-size: 12px; }
@@ -224,7 +215,9 @@
   line-height: 1.55;
   animation: caesar-message-in 180ms ease-out;
 }
-.caesar-message-assistant { padding-left: 2px; }
+.caesar-row { display: flex; align-items: flex-start; gap: 8px; }
+.caesar-message-avatar { flex-shrink: 0; width: 24px; height: 24px; margin-top: 8px; border-radius: 50%; }
+.caesar-message-assistant { min-width: 0; padding-left: 2px; }
 .caesar-message-user { margin-left: auto; background: var(--caesar-inset); border-bottom-right-radius: 4px; }
 .caesar-suggestions { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .caesar-suggestions button { padding: 6px 10px; border: 1px solid var(--caesar-line); border-radius: 9px; font-size: 14px; text-align: left; }
@@ -235,13 +228,15 @@
 .caesar-composer input::placeholder { color: var(--caesar-muted); }
 .caesar-chat .caesar-send { width: 30px; height: 30px; border-radius: 8px; background: var(--caesar-surface); }
 .caesar-error { margin: 0 2px 8px; color: var(--caesar-text); font-size: 12px; }
-.caesar-chat .caesar-launcher { position: relative; display: flex; width: 48px; height: 48px; border: 1px solid var(--caesar-line); border-radius: 50%; background: var(--caesar-surface); box-shadow: 0 3px 14px #00000018; }
+.caesar-chat .caesar-launcher { position: relative; display: flex; width: 48px; height: 48px; border: 2px solid var(--interactive); border-radius: 50%; background: var(--caesar-surface); box-shadow: 0 3px 14px #00000018; }
 .caesar-chat .caesar-launcher:hover { background: var(--caesar-inset); transform: translateY(-2px); }
-.caesar-launcher svg { position: absolute; transition: opacity 180ms ease, transform 240ms ease; }
+.caesar-launcher svg,
+.caesar-launcher img { position: absolute; transition: opacity 180ms ease, transform 240ms ease; }
+.caesar-launcher img { inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .caesar-launcher-close { opacity: 0; transform: rotate(-70deg) scale(.6); }
 .caesar-launcher-open .caesar-launcher-chat { opacity: 0; transform: rotate(70deg) scale(.6); }
 .caesar-launcher-open .caesar-launcher-close { opacity: 1; transform: rotate(0) scale(1); }
-.caesar-thinking { display: flex; gap: 4px; padding: 8px 3px; }
+.caesar-thinking { display: flex; gap: 4px; padding: 18px 3px; }
 .caesar-thinking i { width: 4px; height: 4px; border-radius: 50%; background: var(--caesar-muted); animation: caesar-pulse 1s ease-in-out infinite; }
 .caesar-thinking i:nth-child(2) { animation-delay: 150ms; }
 .caesar-thinking i:nth-child(3) { animation-delay: 300ms; }
