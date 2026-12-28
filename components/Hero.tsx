@@ -32,7 +32,7 @@ const Hero = () => (
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <a href="#Projects" className="btn-solid">See my work</a>
-        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-outline">Resume</a>
+        <a href="/resume" target="_blank" rel="noopener noreferrer" className="btn-outline">Resume</a>
         <AskCaesarButton className="btn-interactive">Ask Caesar</AskCaesarButton>
       </div>
     </div>
