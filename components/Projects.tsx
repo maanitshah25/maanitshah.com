@@ -1,121 +1,180 @@
-import React from "react";
+import { ReactNode } from "react";
 import Image, { StaticImageData } from "next/image";
-import { FaGithub } from "react-icons/fa";
+import { FaChrome, FaGithub } from "react-icons/fa";
 import Section from "./Section";
 import Reveal from "./Reveal";
+import DemoStage from "./DemoStage";
+import StudySpaceDemo from "./demos/StudySpaceDemo";
+import SignalDemo from "./demos/SignalDemo";
+import FomoDemo from "./demos/FomoDemo";
 import StudySpace from "../public/studyspace-new.png";
 import Marketplace from "../public/Marketplace.png";
 import FOMO from "../public/fomo-new.png";
 import Signal from "../public/Signal.png";
 
+type Status = "Live" | "In development" | "Building";
+
 type ProjectItem = {
   title: string;
-  tag: string;
   description: string;
+  status?: Status;
+  statusNote?: string;
+  tags: string[];
   github?: string;
-  image?: StaticImageData;
-  placeholder?: boolean;
+  extension?: string;
+  cover: ReactNode;
+  demo?: { note: string; content: ReactNode };
 };
+
+const Cover = ({ image, alt }: { image: StaticImageData; alt: string }) => (
+  <Image
+    src={image}
+    alt={alt}
+    fill
+    sizes="(max-width: 768px) 100vw, 560px"
+    className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.03]"
+  />
+);
+
+const LANES = [0, 1, 2, 3, 4, 5];
+
+const TrackLanes = () => (
+  <svg viewBox="0 0 560 384" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden="true">
+    {LANES.map((lane) => (
+      <rect
+        key={lane}
+        x={50 + lane * 24}
+        y={32 + lane * 24}
+        width={460 - lane * 48}
+        height={320 - lane * 48}
+        rx={160 - lane * 24}
+        fill="none"
+        stroke={lane === 2 ? "var(--muted)" : "var(--line)"}
+        strokeWidth={lane === 2 ? 3 : 2}
+      />
+    ))}
+  </svg>
+);
 
 const PROJECTS: ProjectItem[] = [
   {
     title: "Signal",
-    tag: "Browser Extension / AI",
     description:
       "A Chrome sidebar extension that tracks researchers and labs, using TinyFish AI agents to surface new publications.",
+    status: "Live",
+    statusNote: "10 live users",
+    tags: ["JavaScript", "TinyFish", "Chrome extension"],
     github: "https://github.com/maanitshah25/signal",
-    image: Signal,
+    extension: "https://chromewebstore.google.com/detail/signal-%E2%80%93-research-intelli/lenefecgbhdddenbmhhecppicjcbkpjb",
+    cover: <Cover image={Signal} alt="Signal's sidebar open beside a Google Scholar profile" />,
+    demo: { note: "Demo · sample data", content: <SignalDemo /> },
   },
   {
     title: "StudySpace",
-    tag: "Web Development",
-    description:
-      "A gamified study platform that rewards focused time with points and a leaderboard, pairing a Pomodoro timer with progress-based incentives.",
+    description: "A gamified study platform that rewards focused time with points and a leaderboard.",
+    status: "In development",
+    tags: ["MongoDB", "Node.js", "Three.js"],
     github: "https://github.com/maanitshah25/studyspace",
-    image: StudySpace,
+    cover: <Cover image={StudySpace} alt="StudySpace's Pomodoro timer on a tablet" />,
+    demo: { note: "Demo · 1 point per focused minute", content: <StudySpaceDemo /> },
   },
   {
     title: "FOMO",
-    tag: "App Development",
-    description:
-      "An event-discovery app for UC Davis students that surfaces nearby events with ML-driven personalization and real-time listings.",
+    description: "An event-discovery app for UC Davis students, with ML-driven personalization and real-time listings.",
+    status: "In development",
+    tags: ["Ionic Angular", "Firebase", "Google Maps API"],
     github: "https://github.com/maanitshah25/Fomo",
-    image: FOMO,
-  },
-  {
-    title: "Aggie Marketplace",
-    tag: "App Development",
-    description:
-      "A marketplace that makes buying and selling items among UC Davis students easy and efficient.",
-    github: "https://github.com/maanitshah25/marketplace",
-    image: Marketplace,
-  },
-  {
-    title: "WorkforceOS",
-    tag: "TBD",
-    description: "Coming Soon.",
-    placeholder: true,
+    cover: <Cover image={FOMO} alt="FOMO's welcome screen on a phone" />,
+    demo: { note: "Demo · sample events, not real listings", content: <FomoDemo /> },
   },
   {
     title: "ASAI",
-    tag: "TBD",
-    description: "Coming Soon.",
-    placeholder: true,
+    description:
+      "An athlete-performance platform I'm building, currently piloting with track & football teams and test athletes.",
+    status: "Building",
+    tags: [],
+    cover: <TrackLanes />,
+  },
+  {
+    title: "Aggie Marketplace",
+    description: "A marketplace that makes buying and selling items among UC Davis students easy and efficient.",
+    tags: ["App Development"],
+    github: "https://github.com/maanitshah25/marketplace",
+    cover: <Cover image={Marketplace} alt="Aggie Marketplace's login screen on a phone" />,
+  },
+  {
+    title: "Straw",
+    description: "Coming soon.",
+    status: "Building",
+    tags: [],
+    cover: (
+      <div className="flex h-full items-center justify-center">
+        <span className="font-display text-6xl italic text-muted">TBD</span>
+      </div>
+    ),
   },
 ];
+
+const DOT: Record<Status, string> = {
+  Live: "bg-text",
+  "In development": "border border-text",
+  Building: "border border-dashed border-text",
+};
+
+const StatusBadge = ({ status }: { status: Status }) => (
+  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-xs font-medium text-muted">
+    <span aria-hidden="true" className={`h-2 w-2 rounded-full ${DOT[status]}`} />
+    {status}
+  </span>
+);
 
 const Project = () => {
   return (
     <Section id="Projects" eyebrow="Work" title="Projects">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
-        {PROJECTS.map((project, i) => (
-          <Reveal key={project.title} delay={(i % 2) * 80} className="group">
-            <div className="relative aspect-[4/3] rounded-xl overflow-hidden">
-              {project.placeholder ? (
-                <div className="w-full h-full flex items-center justify-center rounded-xl border-2 border-dashed border-line bg-surface">
-                  <span className="text-xs uppercase tracking-widest text-muted">
-                    Coming soon
-                  </span>
-                </div>
-              ) : project.image ? (
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              ) : (
-                <div className="w-full h-full rounded-xl bg-surface" />
-              )}
-            </div>
+      <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
+        {PROJECTS.map(({ title, description, status, statusNote, tags, github, extension, cover, demo }, i) => (
+          <Reveal key={title} delay={(i % 2) * 80} className="group min-w-0">
+            <article>
+              <div className="relative h-[22rem] overflow-hidden rounded-xl border border-line bg-surface md:h-[24rem]">
+                {demo ? (
+                  <DemoStage name={title} note={demo.note} cover={cover}>
+                    {demo.content}
+                  </DemoStage>
+                ) : (
+                  cover
+                )}
+              </div>
 
-            <div className="flex items-center justify-between mt-4">
-              <h3
-                className={`font-display text-xl font-medium ${
-                  project.placeholder
-                    ? "text-muted italic"
-                    : "text-text"
-                }`}
-              >
-                {project.title}
-              </h3>
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.title} on GitHub`}
-                  className="-m-2 rounded-full p-2 text-text transition-colors duration-200 hover:bg-surface"
-                >
-                  <FaGithub size={20} />
-                </a>
+              <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+                <h3 className="font-display text-2xl font-medium leading-tight text-text">{title}</h3>
+                {status && <StatusBadge status={status} />}
+                {statusNote && <span className="text-sm text-muted">{statusNote}</span>}
+              </div>
+              <p className="mt-2 max-w-prose text-sm leading-relaxed text-text">{description}</p>
+              {tags.length > 0 && <p className="mt-2 text-sm text-muted">{tags.join(" · ")}</p>}
+              {(github || extension) && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {extension && (
+                    <a href={extension} target="_blank" rel="noopener noreferrer" className="btn-outline gap-2">
+                      <FaChrome size={15} aria-hidden="true" />
+                      Get the extension
+                    </a>
+                  )}
+                  {github && (
+                    <a
+                      href={github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${title} on GitHub`}
+                      className="btn-outline gap-2"
+                    >
+                      <FaGithub size={15} aria-hidden="true" />
+                      GitHub
+                    </a>
+                  )}
+                </div>
               )}
-            </div>
-            <p className="mt-0.5 text-sm text-muted">{project.tag}</p>
-            <p className="mt-2 text-sm leading-relaxed text-text">
-              {project.description}
-            </p>
+            </article>
           </Reveal>
         ))}
       </div>

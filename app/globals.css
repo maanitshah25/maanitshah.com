@@ -57,6 +57,23 @@
   .btn-interactive {
     @apply border-interactive text-interactive hover:bg-surface;
   }
+
+  /* Playable controls in the project demos. The only filled blue on the page. */
+  .demo-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-interactive px-4 py-2 text-sm font-semibold text-bg transition duration-200 hover:brightness-95;
+  }
+
+  .demo-chip {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-interactive transition-colors duration-200 hover:border-interactive;
+  }
+
+  .demo-chip[aria-pressed="true"] {
+    @apply border-interactive bg-interactive text-bg;
+  }
+
+  .demo-scroll:focus-visible {
+    outline-offset: -2px;
+  }
 }
 
 /* Reveal: components/Reveal.tsx only sets data-reveal once JS is running, so
@@ -86,6 +103,18 @@
 }
 
 @keyframes stats-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo-panel {
+    animation: demo-in 220ms ease-out;
+  }
+}
+
+@keyframes demo-in {
   from {
     opacity: 0;
   }
