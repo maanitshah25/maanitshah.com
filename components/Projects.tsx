@@ -12,7 +12,7 @@ import Marketplace from "../public/Marketplace.png";
 import FOMO from "../public/fomo-new.png";
 import Signal from "../public/Signal.png";
 
-type Status = "Live" | "In development" | "Building";
+type Status = "Live" | "Completed" | "Building";
 
 type ProjectItem = {
   title: string;
@@ -72,7 +72,8 @@ const PROJECTS: ProjectItem[] = [
   {
     title: "StudySpace",
     description: "A gamified study platform that rewards focused time with points and a leaderboard.",
-    status: "In development",
+    status: "Completed",
+    statusNote: "Club project, not live",
     tags: ["MongoDB", "Node.js", "Three.js"],
     github: "https://github.com/maanitshah25/studyspace",
     cover: <Cover image={StudySpace} alt="StudySpace's Pomodoro timer on a tablet" />,
@@ -81,7 +82,8 @@ const PROJECTS: ProjectItem[] = [
   {
     title: "FOMO",
     description: "An event-discovery app for UC Davis students, with ML-driven personalization and real-time listings.",
-    status: "In development",
+    status: "Completed",
+    statusNote: "Club project, not live",
     tags: ["Ionic Angular", "Firebase", "Google Maps API"],
     github: "https://github.com/maanitshah25/Fomo",
     cover: <Cover image={FOMO} alt="FOMO's welcome screen on a phone" />,
@@ -117,7 +119,7 @@ const PROJECTS: ProjectItem[] = [
 
 const DOT: Record<Status, string> = {
   Live: "bg-text",
-  "In development": "border border-text",
+  Completed: "border border-text",
   Building: "border border-dashed border-text",
 };
 
