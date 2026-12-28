@@ -108,6 +108,16 @@
   }
 }
 
+.certificate-dialog::backdrop {
+  background: rgb(0 0 0 / .7);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .certificate-dialog[open] {
+    animation: demo-in 200ms ease-out;
+  }
+}
+
 /* Caesar waves once, a few seconds after load. It only rotates the picture
    inside the launcher, so nothing around it moves. */
 @media (prefers-reduced-motion: no-preference) {

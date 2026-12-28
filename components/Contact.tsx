@@ -1,4 +1,4 @@
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaSpotify } from "react-icons/fa";
 import { FiFileText, FiMail } from "react-icons/fi";
 import Section from "./Section";
 
@@ -6,6 +6,7 @@ const LINKS = [
   { href: "https://www.linkedin.com/in/maanit-shah", label: "LinkedIn", Icon: FaLinkedin },
   { href: "https://github.com/maanitshah25", label: "GitHub", Icon: FaGithub },
   { href: "/resume.pdf", label: "Resume", Icon: FiFileText },
+  { href: "https://open.spotify.com/user/82eo4p5gg9zsjv9745hyvqald", label: "Spotify", Icon: FaSpotify },
 ];
 
 const Contact = () => {

@@ -1,6 +1,6 @@
-import Image, { StaticImageData } from "next/image";
 import Section from "./Section";
 import Reveal from "./Reveal";
+import CertificateCarousel, { Certificate } from "./CertificateCarousel";
 import Coursera1 from "../public/Coursera1-img.png";
 import Coursera2 from "../public/Coursera2-img.png";
 import Coursera3 from "../public/Coursera3-img.png";
@@ -9,10 +9,8 @@ import Coursera5 from "../public/Coursera5-img.png";
 import Coursera6 from "../public/Coursera6-img.png";
 import Claude1 from "../public/Claude1-img.png";
 
-type Achievement = { title: string; year?: string; context: string; alt: string; image: StaticImageData };
-
 // Every title, year and line below is printed on the certificate itself.
-const ACHIEVEMENTS: Achievement[] = [
+const CERTIFICATES: Certificate[] = [
   {
     title: "AI Fluency: Framework & Foundations",
     context: "Certificate of completion from Anthropic.",
@@ -65,28 +63,9 @@ const ACHIEVEMENTS: Achievement[] = [
 
 const Achievements = () => (
   <Section eyebrow="More" title="Other Achievements">
-    <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
-      {ACHIEVEMENTS.map(({ title, year, context, alt, image }, i) => (
-        <li key={title}>
-          <Reveal delay={(i % 4) * 60}>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line bg-surface">
-              <Image
-                src={image}
-                alt={alt}
-                fill
-                sizes="(min-width: 1024px) 270px, (min-width: 768px) 33vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-            <h3 className="mt-3 font-display text-lg font-medium leading-snug text-text">{title}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-muted">
-              {year && <span className="font-medium text-text">{year}. </span>}
-              {context}
-            </p>
-          </Reveal>
-        </li>
-      ))}
-    </ul>
+    <Reveal>
+      <CertificateCarousel items={CERTIFICATES} />
+    </Reveal>
   </Section>
 );
 
