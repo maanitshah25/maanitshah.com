@@ -4,7 +4,7 @@ import Image from "next/image";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { FiArrowUp, FiRefreshCw, FiX } from "react-icons/fi";
 import Avatar from "../public/caesar-avatar.webp";
-import { CAESAR_OPEN_EVENT } from "@/lib/caesar-events";
+import { CAESAR_OPEN_EVENT, CaesarOpenDetail } from "@/lib/caesar-events";
 
 type Message = { role: "user" | "assistant"; content: string };
 const suggestions = ["What is Maanit currently working on?", "Where did Maanit grow up?", "What is Maanit passionate about?"];
@@ -37,6 +37,7 @@ export default function CaesarChat() {
   const launcherRef = useRef<HTMLButtonElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const pending = useRef<AbortController | null>(null);
+  const askRef = useRef<(question: string) => void>(() => {});
 
   useEffect(() => {
     if (open) inputRef.current?.focus();
@@ -56,8 +57,10 @@ export default function CaesarChat() {
         frame = requestAnimationFrame(() => focusInput(tries - 1));
       }
     };
-    const openFromPage = () => {
+    const openFromPage = (event: Event) => {
       setOpen(true);
+      const question = (event as CustomEvent<CaesarOpenDetail>).detail?.question;
+      if (question) askRef.current(question);
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => focusInput(30));
     };
@@ -123,6 +126,15 @@ export default function CaesarChat() {
       }
     }
   }
+
+  // Lets the page-level listener reach the latest messages. If Caesar is still
+  // answering, the question waits in the input instead of being dropped.
+  useEffect(() => {
+    askRef.current = (question) => {
+      if (pending.current) setInput(question);
+      else void send(question);
+    };
+  });
 
   function submit(event: FormEvent) {
     event.preventDefault();

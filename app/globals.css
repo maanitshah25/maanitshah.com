@@ -108,6 +108,21 @@
   }
 }
 
+/* Caesar waves once, a few seconds after load. It only rotates the picture
+   inside the launcher, so nothing around it moves. */
+@media (prefers-reduced-motion: no-preference) {
+  .caesar-launcher-chat {
+    animation: caesar-wave 1100ms ease-in-out 4s 1;
+  }
+}
+
+@keyframes caesar-wave {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-14deg) scale(1.06); }
+  45% { transform: rotate(11deg) scale(1.06); }
+  70% { transform: rotate(-6deg) scale(1.03); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .demo-panel {
     animation: demo-in 220ms ease-out;
