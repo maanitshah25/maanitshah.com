@@ -77,30 +77,17 @@
   }
 }
 
-.carousel {
-  overflow: hidden;
-  width: 100%;
-}
-
-.carousel-track {
-  display: flex;
-  width: max-content;
-  animation: scroll 120s linear infinite;
-}
-
-.carousel-item {
-  width: 360px;
-  height: 260px;
-  margin-right: 24px;
-  object-fit: cover;
-}
-
-@keyframes scroll {
-  0% {
-    transform: translateX(0%);
+/* The strip can be on screen at load. Fading it in covers the moment the
+   count-up swaps the final numbers for zero. */
+@media (prefers-reduced-motion: no-preference) {
+  .stats-strip {
+    animation: stats-in 700ms ease-out both;
   }
-  100% {
-    transform: translateX(-80%);
+}
+
+@keyframes stats-in {
+  from {
+    opacity: 0;
   }
 }
 

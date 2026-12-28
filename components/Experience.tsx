@@ -43,7 +43,7 @@ const Experience = () => {
           </div>
         </div>
         <p className="mb-3 text-base leading-relaxed">
-          Led sponsorship for UC Davis&apos; <span className="font-semibold">1000+ attendee hackathon</span>, raising 
+          Led sponsorship for UC Davis&apos; <span className="font-semibold">1,000+ attendee hackathon</span>, raising 
           about <span className="font-semibold">$27,000</span> across <span className="font-semibold">10-12</span> sponsors 
           including <span className="font-semibold">Anthropic, Figma, and Reconstruct.</span> Built an automated workflow 
           to research and prioritize prospective sponsors, improving outreach response rates.
@@ -123,7 +123,7 @@ const Experience = () => {
         </div>
         <p className="mb-3 text-base leading-relaxed">
           Technical lead for multiple team projects, owning architecture & guiding a small team from concept to shipped 
-          product across each cycle. Three led projects earned internal Best-in-category 
+          product across each cycle. <span className="font-semibold">Three led projects earned internal Best-in-category</span>{" "}
           recognition (UX, Design, Advanced Project) at GDSC showcases.
         </p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-muted">
