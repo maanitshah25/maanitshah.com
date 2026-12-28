@@ -60,7 +60,7 @@ const About = () => {
           </p>
           <p>
             Most of what I build is AI. <span className="font-semibold">Signal</span>, my Chrome
-            extension powered by TinyFish agents, has 10 live users. I also built the core of{" "}
+            extension powered by TinyFish agents, has 50+ live users. I also built the core of{" "}
             <span className="font-semibold">StenoStudy</span>, which CourseAssist later acquired.
           </p>
           <p>

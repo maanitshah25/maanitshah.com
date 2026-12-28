@@ -62,7 +62,7 @@ const PROJECTS: ProjectItem[] = [
     description:
       "A Chrome sidebar extension that tracks researchers and labs, using TinyFish AI agents to surface new publications.",
     status: "Live",
-    statusNote: "10 live users",
+    statusNote: "50+ live users",
     tags: ["JavaScript", "TinyFish", "Chrome extension"],
     github: "https://github.com/maanitshah25/signal",
     extension: "https://chromewebstore.google.com/detail/signal-%E2%80%93-research-intelli/lenefecgbhdddenbmhhecppicjcbkpjb",

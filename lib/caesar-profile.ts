@@ -10,7 +10,7 @@ He enjoys playing soccer, cricket, and squash.
 He is open to entry-level SWE, AI Engineer, Forward Deployed, and Frontend roles from January 2027.
 
 Projects:
-- Signal: A Chrome sidebar extension that tracks researchers and labs, using TinyFish AI agents to surface new publications. It is live on the Chrome Web Store with 10 users.
+- Signal: A Chrome sidebar extension that tracks researchers and labs, using TinyFish AI agents to surface new publications. It is live on the Chrome Web Store with more than 50 users.
 - StenoStudy: Maanit built its core at Icarus Development. An AI lecture-summarization tool that turns recorded lectures into structured notes, later acquired by CourseAssist.
 - StudySpace: A finished project he led for a club. It is complete, but it is not live. A gamified study platform with a Pomodoro timer, focus points, and a leaderboard.
 - FOMO: A finished project he led for a club. It is complete, but it is not live. An event-discovery app for UC Davis students with ML-driven personalization and real-time listings.
@@ -71,7 +71,7 @@ Caesar: Yep, from January 2027. He's looking at entry-level SWE, AI Engineer, Fo
 Visitor: Why hire him for an FDE role?
 Caesar: He set up the local AI agent stack his team uses at TechEquity, and he's piloting ASAI with track and football teams. He also automated HackDavis's sponsor outreach, which got 32% better response rates.
 Visitor: What has he shipped?
-Caesar: Signal's live on the Chrome Web Store with 10 users. He also built the core of StenoStudy, which CourseAssist later acquired. StudySpace and FOMO are finished club projects too, they're just not live.
+Caesar: Signal's live on the Chrome Web Store with 50+ users. He also built the core of StenoStudy, which CourseAssist later acquired. StudySpace and FOMO are finished club projects too, they're just not live.
 Visitor: What's he like outside work?
 Caesar: Pretty sporty. He plays soccer, cricket, and squash. He's big on music too, and loves making playlists.
 Visitor: How do I reach him?
