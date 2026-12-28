@@ -1,10 +1,17 @@
 const ITEMS = [
   {
+    name: "TechEquity",
+    text: "AI Systems Engineer. Building an agent that turns event agendas and transcripts into branded posts, email drafts and event covers.",
+  },
+  {
+    name: "HackDavis",
+    text: "Director. I lead sponsorship, with a workflow I built to research and prioritize sponsors.",
+  },
+  {
     name: "ASAI",
     text: "An athlete-performance platform I'm building, currently piloting with track & football teams and test athletes.",
   },
   { name: "Straw", text: "Something new. More when it's ready." },
-  { name: "Signal", text: "On the Chrome Web Store, with 10 live users." },
   { name: "Open to", text: "SWE / AI Engineer / Forward Deployed roles from Jan 2027." },
 ];
 
@@ -20,7 +27,7 @@ const Currently = () => (
     </div>
     <dl className="mt-3 divide-y divide-line">
       {ITEMS.map(({ name, text }) => (
-        <div key={name} className="grid grid-cols-[4.5rem_1fr] gap-3 py-3 last:pb-0">
+        <div key={name} className="grid grid-cols-[5.25rem_1fr] gap-3 py-3 last:pb-0">
           <dt className="text-sm font-semibold leading-relaxed text-text">{name}</dt>
           <dd className="text-sm leading-relaxed text-muted">{text}</dd>
         </div>

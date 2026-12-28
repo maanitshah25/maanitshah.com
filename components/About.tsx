@@ -25,7 +25,7 @@ const PHOTOS: Photo[] = [
   },
   {
     image: ClusterWin,
-    caption: "Won the Cluster Cup with my COSMOS mentees, then read their card",
+    caption: "Won the Cluster Cup with my COSMOS mentees",
     alt: "Maanit wearing a gold medal and holding a bouquet, reading a card from the COSMOS Cluster 13 students he mentored at UC Davis",
     position: "50% 70%",
   },
@@ -42,8 +42,8 @@ const PHOTOS: Photo[] = [
   },
   {
     image: Bungee,
-    caption: "Just hanging out",
-    alt: "Maanit in a harness, hanging from a bungee rope in front of a cliff",
+    caption: "Bungee jumping, Nepal",
+    alt: "Maanit in a harness, hanging from a bungee rope in front of a cliff in Nepal",
     position: "42% 50%",
   },
 ];
@@ -59,12 +59,9 @@ const About = () => {
             and a minor in Technology Management.
           </p>
           <p>
-            Most of what I build is AI. At <span className="font-semibold">TechEquity</span>, I
-            work on local LLM agents.
-          </p>
-          <p>
-            I also led sponsorship for <span className="font-semibold">HackDavis</span>, a hackathon
-            with 1,000+ attendees, and raised about $27,000.
+            Most of what I build is AI. <span className="font-semibold">Signal</span>, my Chrome
+            extension powered by TinyFish agents, has 10 live users. I also built the core of{" "}
+            <span className="font-semibold">StenoStudy</span>, which CourseAssist later acquired.
           </p>
           <p>
             Outside of code, I&apos;m usually on a soccer or cricket field, at the

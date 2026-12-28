@@ -1,10 +1,10 @@
 import CountUp from "./CountUp";
 
 const STATS = [
-  { value: 1000, suffix: "+", label: "HackDavis attendees" },
-  { value: 27, prefix: "~$", suffix: "k", label: "sponsorship raised" },
-  { value: 2, label: "GDSC Best-in-category awards" },
+  { value: 32, suffix: "%", label: "higher sponsor response rate, from outreach I automated" },
+  { value: 3, label: "local LLMs benchmarked to choose my team's model" },
   { value: 1, label: "product acquired (StenoStudy by CourseAssist)" },
+  { value: 27, prefix: "~$", suffix: "k", label: "sponsorship raised for HackDavis" },
 ];
 
 const StatsStrip = () => (
