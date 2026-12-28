@@ -1,7 +1,7 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
+import Section from "./Section";
+import Reveal from "./Reveal";
 import Picture1 from "../public/vietnam-2.jpg";
 import Picture2 from "../public/grad.jpg";
 import Picture3 from "../public/cluster-win.jpg";
@@ -11,16 +11,9 @@ import Picture6 from "../public/bungee.jpg";
 
 const About = () => {
   return (
-    <section id="about" className="py-12 md:py-8">
-      <p className="text-orange-500 text-xs md:text-sm font-medium uppercase tracking-widest font-serif">
-        About
-      </p>
-      <h3 className="text-2xl md:text-3xl font-semibold font-serif text-black dark:text-white mt-1 mb-6">
-        A bit about me
-      </h3>
-
-      <div className="grid md:grid-cols-2 gap-10 items-start">
-        <div className="space-y-4 text-sm md:text-base leading-relaxed text-black dark:text-white font-serif">
+    <Section id="about" eyebrow="About" title="A bit about me">
+      <Reveal className="grid md:grid-cols-2 gap-10 items-start">
+        <div className="space-y-4 text-base leading-relaxed text-text">
           <p>
             I&apos;m a Computer Science student at UC Davis, minoring in Technology
             Management, who likes turning ideas into shipped products. I&apos;ve led
@@ -94,8 +87,8 @@ const About = () => {
             />
           </div>
         </div>
-      </div>
-    </section>
+      </Reveal>
+    </Section>
   );
 };
 

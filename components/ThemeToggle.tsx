@@ -4,14 +4,16 @@ import { useTheme } from "@/context/ThemeContext";
 import { FaSun, FaMoon } from "react-icons/fa";
 
 const ThemeToggle = () => {
-  const {theme, toggleTheme} = useTheme();
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <button
+      type="button"
       onClick={toggleTheme}
-      className="flex items-center p-2 rounded-full bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 transition duration-300"
+      aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+      className="grid h-10 w-10 place-items-center rounded-full text-text transition-colors duration-200 hover:bg-surface"
     >
-      {theme === "light" ? <FaMoon size={20} /> : <FaSun size={20} />}
+      {theme === "light" ? <FaMoon size={18} aria-hidden="true" /> : <FaSun size={18} aria-hidden="true" />}
     </button>
   );
 };

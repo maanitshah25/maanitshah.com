@@ -1,6 +1,8 @@
 import React from "react";
 import Image, { StaticImageData } from "next/image";
 import { FaGithub } from "react-icons/fa";
+import Section from "./Section";
+import Reveal from "./Reveal";
 import StudySpace from "../public/studyspace-new.png";
 import Marketplace from "../public/Marketplace.png";
 import FOMO from "../public/fomo-new.png";
@@ -64,21 +66,14 @@ const PROJECTS: ProjectItem[] = [
 
 const Project = () => {
   return (
-    <section id="Projects" className="py-12 md:py-16">
-      <p className="text-orange-500 text-xs md:text-sm font-medium uppercase tracking-widest font-serif">
-        Work
-      </p>
-      <h3 className="text-2xl md:text-3xl font-semibold font-serif text-black dark:text-white mt-1 mb-8">
-        Projects
-      </h3>
-
+    <Section id="Projects" eyebrow="Work" title="Projects">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
         {PROJECTS.map((project, i) => (
-          <div key={i} className="group">
+          <Reveal key={project.title} delay={(i % 2) * 80} className="group">
             <div className="relative aspect-[4/3] rounded-xl overflow-hidden">
               {project.placeholder ? (
-                <div className="w-full h-full flex items-center justify-center rounded-xl border-2 border-dashed border-black/15 dark:border-white/15 bg-black/[0.02] dark:bg-white/[0.03]">
-                  <span className="text-xs uppercase tracking-widest text-black/40 dark:text-white/40 font-serif">
+                <div className="w-full h-full flex items-center justify-center rounded-xl border-2 border-dashed border-line bg-surface">
+                  <span className="text-xs uppercase tracking-widest text-muted">
                     Coming soon
                   </span>
                 </div>
@@ -91,40 +86,40 @@ const Project = () => {
                   className="object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               ) : (
-                <div className="w-full h-full rounded-xl bg-black/[0.03] dark:bg-white/[0.05]" />
+                <div className="w-full h-full rounded-xl bg-surface" />
               )}
             </div>
 
             <div className="flex items-center justify-between mt-4">
-              <h4
-                className={`text-lg font-semibold font-serif ${
+              <h3
+                className={`font-display text-xl font-medium ${
                   project.placeholder
-                    ? "text-black/40 dark:text-white/40 italic"
-                    : "text-black dark:text-white"
+                    ? "text-muted italic"
+                    : "text-text"
                 }`}
               >
                 {project.title}
-              </h4>
+              </h3>
               {project.github && (
                 <a
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${project.title} on GitHub`}
-                  className="text-black dark:text-white hover:text-orange-500 dark:hover:text-orange-500 transition-colors duration-300"
+                  className="-m-2 rounded-full p-2 text-text transition-colors duration-200 hover:bg-surface"
                 >
                   <FaGithub size={20} />
                 </a>
               )}
             </div>
-            <p className="text-sm text-orange-500 mt-0.5 font-serif">{project.tag}</p>
-            <p className="text-sm leading-relaxed text-black/70 dark:text-white/70 mt-2 font-serif">
+            <p className="mt-0.5 text-sm text-muted">{project.tag}</p>
+            <p className="mt-2 text-sm leading-relaxed text-text">
               {project.description}
             </p>
-          </div>
+          </Reveal>
         ))}
       </div>
-    </section>
+    </Section>
   );
 };
 
