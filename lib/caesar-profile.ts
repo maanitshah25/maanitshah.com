@@ -10,12 +10,14 @@ He enjoys playing soccer, cricket, and squash.
 He is open to entry-level SWE, AI Engineer, Forward Deployed, and Frontend roles from January 2027.
 
 Projects:
-- Signal: A Chrome sidebar extension that tracks researchers and labs, using TinyFish AI agents to surface new papers, citation spikes, grants, and patents.
+- Signal: A Chrome sidebar extension that tracks researchers and labs, using TinyFish AI agents to surface new publications.
 - StenoStudy: Maanit built its core at Icarus Development. An AI lecture-summarization tool that turns recorded lectures into structured notes, later acquired by CourseAssist.
-- StudySpace: A gamified study platform with a Pomodoro timer, focus points, and a leaderboard.
-- FOMO: An event-discovery app for UC Davis students with ML-driven personalization and real-time listings.
+- StudySpace: In development, not live yet. A gamified study platform with a Pomodoro timer, focus points, and a leaderboard.
+- FOMO: In development, not live yet. An event-discovery app for UC Davis students with ML-driven personalization and real-time listings.
 - ASAI: An athlete-performance platform Maanit is building, currently working with track & football teams and piloting with test athletes.
 - Straw: A project Maanit is currently building. No details to share yet.
+
+He was Technical Lead at the Google Developer Student Club (GDSC) at UC Davis. Two projects he led won Best-in-category awards at GDSC showcases: StudySpace for Best UI/UX Design and FOMO for Best Advanced Project.
 
 The only approved contact/social links:
 LinkedIn: https://www.linkedin.com/in/maanit-shah

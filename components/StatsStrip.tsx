@@ -3,7 +3,7 @@ import CountUp from "./CountUp";
 const STATS = [
   { value: 1000, suffix: "+", label: "HackDavis attendees" },
   { value: 27, prefix: "~$", suffix: "k", label: "sponsorship raised" },
-  { value: 3, label: "GDSC Best-in-category awards" },
+  { value: 2, label: "GDSC Best-in-category awards" },
   { value: 1, label: "product acquired (StenoStudy by CourseAssist)" },
 ];
 

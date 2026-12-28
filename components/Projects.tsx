@@ -22,7 +22,7 @@ const PROJECTS: ProjectItem[] = [
     title: "Signal",
     tag: "Browser Extension / AI",
     description:
-      "A Chrome sidebar extension that tracks researchers and labs, using TinyFish AI agents to autonomously surface new papers, citation spikes, grants, and patents.",
+      "A Chrome sidebar extension that tracks researchers and labs, using TinyFish AI agents to surface new publications.",
     github: "https://github.com/maanitshah25/signal",
     image: Signal,
   },

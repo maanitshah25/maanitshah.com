@@ -46,7 +46,7 @@ const Experience = () => {
           Led sponsorship for UC Davis&apos; <span className="font-semibold">1,000+ attendee hackathon</span>, raising 
           about <span className="font-semibold">$27,000</span> across <span className="font-semibold">10-12</span> sponsors 
           including <span className="font-semibold">Anthropic, Figma, and Reconstruct.</span> Built an automated workflow 
-          to research and prioritize prospective sponsors, improving outreach response rates.
+          to research and prioritize prospective sponsors, improving outreach response rates by <span className="font-semibold">32%</span>.
         </p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-muted">
           <div className="flex items-center gap-1.5">
@@ -74,8 +74,7 @@ const Experience = () => {
           and <span className="font-semibold">phi4-mini</span> as backup.
           Engineered a local AI agent stack, <span className="font-semibold">ClawMax</span> and <span className="font-semibold">OpenClaw</span> on <span className="font-semibold">WSL</span> with 
           a Windows to Ollama network bridge, enabling the team to run and orchestrate LLM agents on shared infrastructure.
-          Built an internal AI meeting note agent, producing structured Slack summaries and an external version drafting 
-          client emails with sensitive content guardrails.
+          Built a meeting-notes agent with guardrails.
         </p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-muted">
           <div className="flex items-center gap-1.5">
@@ -94,7 +93,7 @@ const Experience = () => {
           <Image src={Icarus} alt="" className="h-11 w-11 mr-3 rounded-full object-cover" />
           <div>
             <h3 className="font-display text-xl font-medium">Icarus Development</h3>
-            <p className="text-sm text-muted">Software Developer</p>
+            <p className="text-sm text-muted">Software Developer Intern</p>
           </div>
         </div>
         <p className="mb-3 text-base leading-relaxed">
@@ -122,9 +121,9 @@ const Experience = () => {
           </div>
         </div>
         <p className="mb-3 text-base leading-relaxed">
-          Technical lead for multiple team projects, owning architecture & guiding a small team from concept to shipped 
-          product across each cycle. <span className="font-semibold">Three led projects earned internal Best-in-category</span>{" "}
-          recognition (UX, Design, Advanced Project) at GDSC showcases.
+          Technical lead for multiple team projects, owning architecture &amp; guiding a small team through each
+          cycle. <span className="font-semibold">Two led projects won Best-in-category awards</span> at GDSC
+          showcases: StudySpace for Best UI/UX Design and FOMO for Best Advanced Project.
         </p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-muted">
           <div className="flex items-center gap-1.5">
