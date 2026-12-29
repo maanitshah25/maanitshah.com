@@ -25,7 +25,7 @@ const Hero = () => (
       </h1>
       <p className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">
         UC Davis Computer Science &apos;26 · Bay Area · open to SWE / AI Engineer / Forward Deployed
-        roles from Jan 2027.
+        roles.
       </p>
       <p className="mt-7 border-l-[3px] border-accent pl-4 font-display text-2xl italic text-text md:text-3xl">
         &ldquo;Compiling ideas into impact.&rdquo;

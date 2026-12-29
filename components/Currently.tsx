@@ -12,7 +12,7 @@ const ITEMS = [
     text: "An athlete-performance platform I'm building, currently piloting with track & football teams and test athletes.",
   },
   { name: "Straw", text: "Something new. More when it's ready." },
-  { name: "Open to", text: "SWE / AI Engineer / Forward Deployed roles from Jan 2027." },
+  { name: "Open to", text: "SWE / AI Engineer / Forward Deployed roles." },
 ];
 
 const Currently = () => (
