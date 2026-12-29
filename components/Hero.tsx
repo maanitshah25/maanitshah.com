@@ -18,14 +18,18 @@ const Hero = () => (
     </div>
 
     <div>
-      <p className="text-sm font-medium text-muted md:text-base">Hey, I&apos;m Maanit Shah</p>
-      <h1 className="mt-3 text-balance font-display text-[2rem] font-medium leading-[1.12] tracking-tight text-text sm:text-[3rem] md:text-[2.25rem] lg:text-[3.25rem]">
-        Software engineer building <span className="whitespace-nowrap text-accent">AI products</span> — from local LLM
-        agents to <span className="whitespace-nowrap">athlete-performance</span> tools.
+      <h1 className="font-display text-[3.25rem] font-medium leading-none tracking-tight text-text sm:text-7xl lg:text-8xl">
+        Maanit Shah
       </h1>
-      <p className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">
-        UC Davis Computer Science &apos;26 · Bay Area · open to SWE / AI Engineer / Forward Deployed
-        roles.
+      <p className="mt-4 text-balance text-xl font-semibold leading-snug text-text md:text-2xl">
+        UC Davis Computer Science &apos;26 · <span className="whitespace-nowrap">Bay Area</span>
+      </p>
+      <p className="mt-4 max-w-xl text-base leading-relaxed text-text md:text-lg">
+        Software engineer building <span className="whitespace-nowrap font-medium text-accent">AI products</span>, from
+        local LLM agents to <span className="whitespace-nowrap">athlete-performance</span> tools.
+      </p>
+      <p className="mt-2 text-balance text-sm text-muted md:text-base">
+        Open to SWE / AI Engineer / Forward Deployed roles.
       </p>
       <p className="mt-7 border-l-[3px] border-accent pl-4 font-display text-2xl italic text-text md:text-3xl">
         &ldquo;Compiling ideas into impact.&rdquo;

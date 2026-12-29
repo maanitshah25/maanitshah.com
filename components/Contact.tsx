@@ -13,8 +13,8 @@ const Contact = () => {
   return (
     <Section id="Contact" eyebrow="Contact" title="Let's talk">
       <p className="max-w-2xl text-lg leading-relaxed text-text">
-        I&apos;m looking for entry-level SWE, AI Engineer, Forward Deployed and Frontend roles,
-        starting January 2027. I&apos;m in the Bay Area and open to relocating.
+        I&apos;m open to SWE, AI Engineer and Forward Deployed roles. I&apos;m in the Bay Area and
+        open to relocating.
       </p>
       <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">
         Hiring, building something, or just want to say hi? Send me a note.
