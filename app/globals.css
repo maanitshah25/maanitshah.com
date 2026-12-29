@@ -3,173 +3,172 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --bg: #FAF6EF;
+  --surface: #FFFFFF;
+  --text: #1C1917;
+  --muted: #6B6259;
+  --line: #E7DFD3;
+  --accent: #C2410C;
+  --accent-solid: #C2410C;
+  --interactive: #0057FF;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+.dark {
+  --bg: #141210;
+  --surface: #1E1B18;
+  --text: #F5EFE6;
+  --muted: #A89F93;
+  --line: #2E2A26;
+  --accent: #FB923C;
+  --accent-solid: #C2410C;
+  --interactive: #7FB2F0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-text transition-colors duration-200;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--interactive);
+    outline-offset: 3px;
   }
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-}
+@layer components {
+  .btn-outline,
+  .btn-solid,
+  .btn-interactive {
+    @apply inline-flex items-center justify-center rounded-full border px-4 py-2 text-sm font-medium transition duration-200;
+  }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .btn-outline {
+    @apply border-line text-text hover:border-muted hover:bg-surface;
+  }
+
+  .btn-solid {
+    @apply border-transparent bg-accent-solid text-white hover:brightness-90;
+  }
+
+  .btn-interactive {
+    @apply border-interactive text-interactive hover:bg-surface;
+  }
+
+  /* Playable controls in the project demos. The only filled blue on the page. */
+  .demo-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-interactive px-4 py-2 text-sm font-semibold text-bg transition duration-200 hover:brightness-95;
+  }
+
+  .demo-chip {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-interactive transition-colors duration-200 hover:border-interactive;
+  }
+
+  .demo-chip[aria-pressed="true"] {
+    @apply border-interactive bg-interactive text-bg;
+  }
+
+  .demo-scroll:focus-visible {
+    outline-offset: -2px;
   }
 }
 
-.bebas-neue-regular {
-  font-family: "Bebas Neue", sans-serif;
-  font-weight: 400;
-  font-style: normal;
+/* Reveal: components/Reveal.tsx only sets data-reveal once JS is running, so
+   content stays visible without JS, under reduced motion, and in print. */
+[data-reveal] {
+  transition: opacity 600ms cubic-bezier(.2, .7, .2, 1), transform 600ms cubic-bezier(.2, .7, .2, 1);
 }
 
-.carousel {
-  overflow: hidden;
-  width: 100%; 
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(16px);
 }
 
-.carousel-track {
-  display: flex;
-  width: max-content;
-  animation: scroll 120s linear infinite;
-}
-
-@keyframes fadeSlide {
-  0% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  100% {
+@media print {
+  [data-reveal="hidden"] {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
-.animate-fade-slide {
-  animation: fadeSlide 0.4s ease-out;
-}
-
-.carousel-item {
-  width: 360px;
-  height: 260px;
-  margin-right: 24px;
-  object-fit: cover;
-}
-
-@keyframes scroll {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-80%);
+/* The strip can be on screen at load. Fading it in covers the moment the
+   count-up swaps the final numbers for zero. */
+@media (prefers-reduced-motion: no-preference) {
+  .stats-strip {
+    animation: stats-in 700ms ease-out both;
   }
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: 'Poppins', sans-serif;
-}
-
-h1, h2, h3, p {
-  margin-top: 10px;
-  margin-bottom: 10px;
-}
-
-a {
-  transition: all 0.3s ease-in-out;
-}
-
-a:hover {
-  color: #f97316 ;
-}
-
-button {
-  transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
-}
-
-button:hover {
-  background-color: #f97316 ;
-  transform: scale(1.05);
-}
-
-nav ul li a:hover {
-  border-bottom: 2px solid #f97316 ;
-}
-
-@media (max-width: 768px) {
-  nav ul {
-    flex-direction: column;
+@keyframes stats-in {
+  from {
+    opacity: 0;
   }
+}
 
-  .project-cards {
-    flex-direction: column;
+.certificate-dialog::backdrop {
+  background: rgb(0 0 0 / .7);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .certificate-dialog[open] {
+    animation: demo-in 200ms ease-out;
+  }
+}
+
+/* Caesar waves once, a few seconds after load. It only rotates the picture
+   inside the launcher, so nothing around it moves. */
+@media (prefers-reduced-motion: no-preference) {
+  .caesar-launcher-chat {
+    animation: caesar-wave 1100ms ease-in-out 4s 1;
+  }
+}
+
+@keyframes caesar-wave {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-14deg) scale(1.06); }
+  45% { transform: rotate(11deg) scale(1.06); }
+  70% { transform: rotate(-6deg) scale(1.03); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo-panel {
+    animation: demo-in 220ms ease-out;
+  }
+}
+
+@keyframes demo-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 10px; 
+  width: 10px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #000000;
+  background-color: var(--muted);
   border-radius: 10px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 
-::-webkit-scrollbar-track {
-  background-color: #ffffff;
-}
-
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #666666;
+  background-color: var(--text);
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background-color: #ffffff;
-  border: 2px solid transparent;
-  background-clip: padding-box;
-}
-
-.dark ::-webkit-scrollbar-track {
-  background-color: #000000;
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background-color: #E7E7E7;
-}
-
-body {
-  @apply transition-colors duration-200;
-}
-
-/* Light Mode */
-body {
-  @apply bg-white text-black;
-}
-
-/* Dark Mode */
-.dark body {
-  @apply bg-black text-white;
+::-webkit-scrollbar-track {
+  background-color: var(--bg);
 }
 
 /* Caesar: an isolated, compact neutral surface. */
@@ -178,7 +177,7 @@ body {
   --caesar-inset: #eae7e0;
   --caesar-hover: #e2ded5;
   --caesar-text: #292824;
-  --caesar-muted: #77746d;
+  --caesar-muted: #625f58;
   --caesar-line: #29282414;
   position: fixed;
   bottom: max(20px, env(safe-area-inset-bottom));
@@ -244,16 +243,7 @@ body {
   padding: 12px;
   border-bottom: 1px solid var(--caesar-line);
 }
-.caesar-avatar {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--caesar-inset);
-  font-size: 14px;
-  font-weight: 500;
-}
+.caesar-avatar { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; }
 .caesar-heading { flex: 1; }
 .caesar-heading h2 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -.2px; }
 .caesar-heading p { margin: 0; color: var(--caesar-muted); font-size: 12px; }
@@ -279,7 +269,9 @@ body {
   line-height: 1.55;
   animation: caesar-message-in 180ms ease-out;
 }
-.caesar-message-assistant { padding-left: 2px; }
+.caesar-row { display: flex; align-items: flex-start; gap: 8px; }
+.caesar-message-avatar { flex-shrink: 0; width: 24px; height: 24px; margin-top: 8px; border-radius: 50%; }
+.caesar-message-assistant { min-width: 0; padding-left: 2px; }
 .caesar-message-user { margin-left: auto; background: var(--caesar-inset); border-bottom-right-radius: 4px; }
 .caesar-suggestions { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .caesar-suggestions button { padding: 6px 10px; border: 1px solid var(--caesar-line); border-radius: 9px; font-size: 14px; text-align: left; }
@@ -290,13 +282,15 @@ body {
 .caesar-composer input::placeholder { color: var(--caesar-muted); }
 .caesar-chat .caesar-send { width: 30px; height: 30px; border-radius: 8px; background: var(--caesar-surface); }
 .caesar-error { margin: 0 2px 8px; color: var(--caesar-text); font-size: 12px; }
-.caesar-chat .caesar-launcher { position: relative; display: flex; width: 48px; height: 48px; border: 1px solid var(--caesar-line); border-radius: 50%; background: var(--caesar-surface); box-shadow: 0 3px 14px #00000018; }
+.caesar-chat .caesar-launcher { position: relative; display: flex; width: 48px; height: 48px; border: 2px solid var(--interactive); border-radius: 50%; background: var(--caesar-surface); box-shadow: 0 3px 14px #00000018; }
 .caesar-chat .caesar-launcher:hover { background: var(--caesar-inset); transform: translateY(-2px); }
-.caesar-launcher svg { position: absolute; transition: opacity 180ms ease, transform 240ms ease; }
+.caesar-launcher svg,
+.caesar-launcher img { position: absolute; transition: opacity 180ms ease, transform 240ms ease; }
+.caesar-launcher img { inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .caesar-launcher-close { opacity: 0; transform: rotate(-70deg) scale(.6); }
 .caesar-launcher-open .caesar-launcher-chat { opacity: 0; transform: rotate(70deg) scale(.6); }
 .caesar-launcher-open .caesar-launcher-close { opacity: 1; transform: rotate(0) scale(1); }
-.caesar-thinking { display: flex; gap: 4px; padding: 8px 3px; }
+.caesar-thinking { display: flex; gap: 4px; padding: 18px 3px; }
 .caesar-thinking i { width: 4px; height: 4px; border-radius: 50%; background: var(--caesar-muted); animation: caesar-pulse 1s ease-in-out infinite; }
 .caesar-thinking i:nth-child(2) { animation-delay: 150ms; }
 .caesar-thinking i:nth-child(3) { animation-delay: 300ms; }

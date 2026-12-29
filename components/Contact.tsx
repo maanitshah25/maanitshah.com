@@ -1,77 +1,37 @@
-import React from "react";
-import {
-  FaLinkedin,
-  FaGithub,
-  FaDiscord,
-  FaInstagram,
-  FaSpotify,
-} from "react-icons/fa";
-import { AiFillMail } from "react-icons/ai";
+import { FaGithub, FaLinkedin, FaSpotify } from "react-icons/fa";
+import { FiFileText, FiMail } from "react-icons/fi";
+import Section from "./Section";
+
+const LINKS = [
+  { href: "https://www.linkedin.com/in/maanit-shah", label: "LinkedIn", Icon: FaLinkedin },
+  { href: "https://github.com/maanitshah25", label: "GitHub", Icon: FaGithub },
+  { href: "/resume", label: "Resume", Icon: FiFileText },
+  { href: "https://open.spotify.com/user/82eo4p5gg9zsjv9745hyvqald", label: "Spotify", Icon: FaSpotify },
+];
 
 const Contact = () => {
   return (
-    <section id="Contact" className="py-12 md:py-2">
-      <p className="text-orange-500 text-xs md:text-sm font-medium uppercase tracking-widest font-serif">
-        Get in touch
+    <Section id="Contact" eyebrow="Contact" title="Let's talk">
+      <p className="max-w-2xl text-lg leading-relaxed text-text">
+        I&apos;m looking for entry-level SWE, AI Engineer, Forward Deployed and Frontend roles,
+        starting January 2027. I&apos;m in the Bay Area and open to relocating.
       </p>
-      <h3 className="text-2xl md:text-3xl font-semibold font-serif text-black dark:text-white mt-1 mb-4">
-        Contact
-      </h3>
-      <p className="text-sm md:text-base leading-relaxed text-black dark:text-white max-w-xl font-serif">
-        Have an opportunity or idea worth exploring? My inbox is always open —
-        reach out by email or say hi on social.
+      <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">
+        Hiring, building something, or just want to say hi? Send me a note.
       </p>
-      <div className="text-2xl md:text-3xl flex gap-8 py-6">
-        <a
-          href="mailto:maanithshah1@gmail.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Email"
-        >
-          <AiFillMail />
+      <div className="mt-8 flex flex-wrap gap-3">
+        <a href="mailto:maanithshah1@gmail.com" className="btn-solid gap-2">
+          <FiMail size={16} aria-hidden="true" />
+          Email me
         </a>
-        <a
-          href="http://www.linkedin.com/in/maanit-shah"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn"
-        >
-          <FaLinkedin />
-        </a>
-        <a
-          href="https://github.com/maanitshah25"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub"
-        >
-          <FaGithub />
-        </a>
-        <a
-          href="https://www.instagram.com/_maanitshah?igsh=MXU2bjNjankwMTR5OQ%3D%3D&utm_source=qr"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Instagram"
-        >
-          <FaInstagram />
-        </a>
-        <a
-          href="https://discord.com/channels/maanitshah25"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Discord"
-        >
-          <FaDiscord />
-        </a>
-        <a
-          href="https://open.spotify.com/user/82eo4p5gg9zsjv9745hyvqald?si=914c536b9f704ad3"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Spotify"
-        >
-          <FaSpotify />
-        </a>
+        {LINKS.map(({ href, label, Icon }) => (
+          <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="btn-outline gap-2">
+            <Icon size={16} aria-hidden="true" />
+            {label}
+          </a>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 };
 

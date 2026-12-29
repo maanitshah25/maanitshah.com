@@ -1,7 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { FiArrowUp, FiMessageCircle, FiRefreshCw, FiX } from "react-icons/fi";
+import { FiArrowUp, FiRefreshCw, FiX } from "react-icons/fi";
+import Avatar from "../public/caesar-avatar.webp";
+import { CAESAR_OPEN_EVENT, CaesarOpenDetail } from "@/lib/caesar-events";
 
 type Message = { role: "user" | "assistant"; content: string };
 const suggestions = ["What is Maanit currently working on?", "Where did Maanit grow up?", "What is Maanit passionate about?"];
@@ -19,6 +22,11 @@ function MessageText({ text }: { text: string }) {
     ) : <span key={index}>{part}</span>);
 }
 
+// Decorative: each message already names its speaker for screen readers.
+function MessageAvatar() {
+  return <Image src={Avatar} alt="" width={24} height={24} className="caesar-message-avatar" />;
+}
+
 export default function CaesarChat() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -29,6 +37,7 @@ export default function CaesarChat() {
   const launcherRef = useRef<HTMLButtonElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const pending = useRef<AbortController | null>(null);
+  const askRef = useRef<(question: string) => void>(() => {});
 
   useEffect(() => {
     if (open) inputRef.current?.focus();
@@ -37,6 +46,30 @@ export default function CaesarChat() {
     if (open && logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
   }, [messages, busy, error, open]);
   useEffect(() => () => pending.current?.abort(), []);
+  useEffect(() => {
+    let frame = 0;
+    // The panel can't take focus until its opening transition has begun, so
+    // try once per frame for up to about half a second.
+    const focusInput = (tries: number) => {
+      const field = inputRef.current;
+      field?.focus({ preventScroll: true });
+      if (field && document.activeElement !== field && tries > 0) {
+        frame = requestAnimationFrame(() => focusInput(tries - 1));
+      }
+    };
+    const openFromPage = (event: Event) => {
+      setOpen(true);
+      const question = (event as CustomEvent<CaesarOpenDetail>).detail?.question;
+      if (question) askRef.current(question);
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => focusInput(30));
+    };
+    window.addEventListener(CAESAR_OPEN_EVENT, openFromPage);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener(CAESAR_OPEN_EVENT, openFromPage);
+    };
+  }, []);
 
   function close() {
     setOpen(false);
@@ -94,6 +127,15 @@ export default function CaesarChat() {
     }
   }
 
+  // Lets the page-level listener reach the latest messages. If Caesar is still
+  // answering, the question waits in the input instead of being dropped.
+  useEffect(() => {
+    askRef.current = (question) => {
+      if (pending.current) setInput(question);
+      else void send(question);
+    };
+  });
+
   function submit(event: FormEvent) {
     event.preventDefault();
     void send(input);
@@ -111,7 +153,7 @@ export default function CaesarChat() {
         className={`caesar-panel ${open ? "caesar-panel-open" : ""}`}
       >
         <header className="caesar-header">
-          <span aria-hidden="true" className="caesar-avatar">C</span>
+          <Image src={Avatar} alt="Cartoon portrait of Caesar, Maanit’s AI assistant" width={32} height={32} className="caesar-avatar" />
           <div className="caesar-heading">
             <h2 id="caesar-title">Caesar</h2>
             <p>Maanit’s assistant</p>
@@ -121,17 +163,26 @@ export default function CaesarChat() {
         </header>
 
         <div ref={logRef} role="log" aria-label="Conversation with Caesar" aria-live={open ? "polite" : "off"} aria-relevant="additions text" className="caesar-log">
-          <div className="caesar-message caesar-message-assistant">
-            Hey, I’m Caesar. Ask me about Maanit’s work, background, or interests.
+          <div className="caesar-row">
+            <MessageAvatar />
+            <div className="caesar-message caesar-message-assistant">
+              Hey, I’m Caesar. Ask me about Maanit’s work, background, or interests.
+            </div>
           </div>
           {messages.length === 0 && <div className="caesar-suggestions">
             {suggestions.map((question) => <button key={question} type="button" onClick={() => void send(question)} disabled={busy}>{question}</button>)}
           </div>}
-          {messages.map((message, index) => <div key={index} className={`caesar-message caesar-message-${message.role}`}>
-            <span className="sr-only">{message.role === "user" ? "You" : "Caesar"}: </span>
-            <MessageText text={message.content} />
+          {messages.map((message, index) => <div key={index} className="caesar-row">
+            {message.role === "assistant" && <MessageAvatar />}
+            <div className={`caesar-message caesar-message-${message.role}`}>
+              <span className="sr-only">{message.role === "user" ? "You" : "Caesar"}: </span>
+              <MessageText text={message.content} />
+            </div>
           </div>)}
-          {busy && <div role="status" className="caesar-thinking"><span className="sr-only">Caesar is thinking</span><i /><i /><i /></div>}
+          {busy && <div className="caesar-row">
+            <MessageAvatar />
+            <div role="status" className="caesar-thinking"><span className="sr-only">Caesar is thinking</span><i /><i /><i /></div>
+          </div>}
         </div>
 
         <div className="caesar-composer">
@@ -144,7 +195,7 @@ export default function CaesarChat() {
         </div>
       </section>
       <button ref={launcherRef} type="button" aria-label={open ? "Close Caesar" : "Ask Caesar"} aria-expanded={open} aria-controls="caesar-panel" onClick={() => open ? close() : setOpen(true)} className={`caesar-launcher ${open ? "caesar-launcher-open" : ""}`}>
-        <FiMessageCircle className="caesar-launcher-chat" size={21} aria-hidden="true" />
+        <Image src={Avatar} alt="Cartoon portrait of Caesar" width={48} height={48} loading="eager" className="caesar-launcher-chat" />
         <FiX className="caesar-launcher-close" size={21} aria-hidden="true" />
       </button>
     </aside>

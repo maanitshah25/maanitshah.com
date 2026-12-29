@@ -1,71 +1,42 @@
-"use client";
-
-import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Myself from "../public/myself1-img.jpeg";
+import AskCaesarButton from "./AskCaesarButton";
 
-const ROLES = [
-    "Full-stack Developer",
-    "AI/ML Engineer",
-    "UI/UX Designer",
-    "Mobile & Web Developer",
-    "Creative Problem Solver",
-    "Leader",
-];
+const Hero = () => (
+  <section className="mx-auto flex min-h-[100svh] w-full max-w-6xl flex-col justify-center gap-10 pb-16 pt-28 md:min-h-0 md:flex-row md:items-center md:justify-start md:gap-16 md:pb-14 md:pt-32 lg:gap-20">
+    <div className="group relative w-fit shrink-0">
+      <div className="absolute inset-0 scale-110 rounded-full bg-gradient-to-tr from-orange-500 via-orange-300 to-transparent opacity-40 blur-2xl dark:opacity-30" />
+      <div className="relative h-40 w-40 rounded-full bg-gradient-to-tr from-orange-500 to-orange-200 p-[3px] transition-transform duration-500 ease-out motion-safe:group-hover:[transform:perspective(700px)_rotateX(6deg)_rotateY(-10deg)] dark:to-orange-900 md:h-64 md:w-64 lg:h-72 lg:w-72">
+        <Image
+          src={Myself}
+          alt="Portrait of Maanit Shah"
+          sizes="(min-width: 1024px) 288px, (min-width: 768px) 256px, 160px"
+          className="h-full w-full rounded-full bg-bg object-cover"
+          priority
+        />
+      </div>
+    </div>
 
-const Hero = () => {
-    const [roleIndex, setRoleIndex] = useState(0);
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setRoleIndex((prev) => (prev + 1) % ROLES.length);
-        }, 2400);
-        return () => clearInterval(interval);
-    }, []);
-
-    return (
-        <section className="min-h-screen px-6 md:px-16 pt-32 pb-16 flex items-center">
-            <div className="mx-auto w-full max-w-6xl flex flex-col md:flex-row items-center gap-12 md:gap-20">
-                {/* Photo */}
-                <div className="relative shrink-0 mx-auto md:mx-0">
-                    <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-orange-500 via-orange-300 to-transparent blur-2xl opacity-40 dark:opacity-30 scale-110" />
-                    <div className="relative w-56 h-56 md:w-72 md:h-72 rounded-full p-[3px] bg-gradient-to-tr from-orange-500 to-orange-200 dark:to-orange-900">
-                        <div className="w-full h-full rounded-full overflow-hidden bg-white dark:bg-black">
-                            <Image
-                                src={Myself}
-                                alt="Maanit Himanshu Shah"
-                                className="w-full h-100 object-cover rounded-full hover:scale-105 transition-all duration-300"
-                                priority
-                            />
-                        </div>
-                    </div>
-                </div>
-
-                {/* Text */}
-                <div className="text-center md:text-left flex-1">
-                    <p className="text-orange-500 font-medium tracking-wide uppercase text-sm mb-2 font-serif">
-                        Hey, I&apos;m
-                    </p>
-                    <h2 className="text-4xl md:text-5xl text-black dark:text-white font-semibold font-serif">
-                        Maanit Himanshu Shah
-                    </h2>
-
-                    <div className="h-8 md:h-9 mt-3 overflow-hidden">
-                        <p
-                            key={roleIndex}
-                            className="text-lg md:text-xl text-orange-500 font-medium font-serif animate-fade-slide"
-                        >
-                            {ROLES[roleIndex]}
-                        </p>
-                    </div>
-
-                    <p className="italic text-2xl md:text-3xl font-serif text-black dark:text-white mt-6 border-l-4 border-orange-500 pl-4">
-                        &ldquo;Compiling ideas into impact.&rdquo;
-                    </p>
-                </div>
-            </div>
-        </section>
-    );
-};
+    <div>
+      <p className="text-sm font-medium text-muted md:text-base">Hey, I&apos;m Maanit Shah</p>
+      <h1 className="mt-3 text-balance font-display text-[2rem] font-medium leading-[1.12] tracking-tight text-text sm:text-[3rem] md:text-[2.25rem] lg:text-[3.25rem]">
+        Software engineer building <span className="whitespace-nowrap text-accent">AI products</span> — from local LLM
+        agents to <span className="whitespace-nowrap">athlete-performance</span> tools.
+      </h1>
+      <p className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">
+        UC Davis Computer Science &apos;26 · Bay Area · open to SWE / AI Engineer / Forward Deployed
+        roles from Jan 2027.
+      </p>
+      <p className="mt-7 border-l-[3px] border-accent pl-4 font-display text-2xl italic text-text md:text-3xl">
+        &ldquo;Compiling ideas into impact.&rdquo;
+      </p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <a href="#Projects" className="btn-solid">See my work</a>
+        <a href="/resume" target="_blank" rel="noopener noreferrer" className="btn-outline">Resume</a>
+        <AskCaesarButton className="btn-interactive">Ask Caesar</AskCaesarButton>
+      </div>
+    </div>
+  </section>
+);
 
 export default Hero;

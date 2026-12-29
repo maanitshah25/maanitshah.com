@@ -1,35 +1,67 @@
-"use client";
+import Image, { StaticImageData } from "next/image";
+import Section from "./Section";
+import Reveal from "./Reveal";
+import Currently from "./Currently";
+import VietnamMountains from "../public/vietnam-2.jpg";
+import VietnamCoast from "../public/vietnam-1.jpg";
+import Graduation from "../public/grad.jpg";
+import ClusterWin from "../public/cluster-win.jpg";
+import Friends from "../public/friends.jpg";
+import Bungee from "../public/bungee.jpg";
 
-import React from "react";
-import Image from "next/image";
-import Picture1 from "../public/vietnam-2.jpg";
-import Picture2 from "../public/grad.jpg";
-import Picture3 from "../public/cluster-win.jpg";
-import Picture5 from "../public/friends.jpg";
-import Picture4 from "../public/vietnam-1.jpg";
-import Picture6 from "../public/bungee.jpg";
+type Photo = { image: StaticImageData; caption: string; alt: string; position?: string };
+
+const PHOTOS: Photo[] = [
+  {
+    image: VietnamMountains,
+    caption: "Up in the mountains, Vietnam",
+    alt: "Maanit in sunglasses on a stone stairway, with a pagoda and green mountains behind him in Vietnam",
+    position: "38% 50%",
+  },
+  {
+    image: Graduation,
+    caption: "Graduation day",
+    alt: "Maanit and a friend smiling in blue caps and gowns with gold stoles",
+  },
+  {
+    image: ClusterWin,
+    caption: "Won the Cluster Cup with my COSMOS mentees",
+    alt: "Maanit wearing a gold medal and holding a bouquet, reading a card from the COSMOS Cluster 13 students he mentored at UC Davis",
+    position: "50% 70%",
+  },
+  {
+    image: VietnamCoast,
+    caption: "Down by the coast, Vietnam",
+    alt: "Maanit standing on a large boulder above a curved bay in Vietnam",
+    position: "50% 60%",
+  },
+  {
+    image: Friends,
+    caption: "Sunset with friends",
+    alt: "Maanit and six friends standing arm in arm on a wooden deck at sunset",
+  },
+  {
+    image: Bungee,
+    caption: "Bungee jumping, Nepal",
+    alt: "Maanit in a harness, hanging from a bungee rope in front of a cliff in Nepal",
+    position: "42% 50%",
+  },
+];
 
 const About = () => {
   return (
-    <section id="about" className="py-12 md:py-8">
-      <p className="text-orange-500 text-xs md:text-sm font-medium uppercase tracking-widest font-serif">
-        About
-      </p>
-      <h3 className="text-2xl md:text-3xl font-semibold font-serif text-black dark:text-white mt-1 mb-6">
-        A bit about me
-      </h3>
-
-      <div className="grid md:grid-cols-2 gap-10 items-start">
-        <div className="space-y-4 text-sm md:text-base leading-relaxed text-black dark:text-white font-serif">
+    <Section id="about" eyebrow="About" title="A bit about me">
+      <Reveal className="grid items-start gap-10 md:grid-cols-2 md:gap-14">
+        <div className="space-y-4 text-base leading-relaxed text-text">
           <p>
-            I&apos;m a Computer Science student at UC Davis, minoring in Technology
-            Management, who likes turning ideas into shipped products. I&apos;ve led
-            sponsorship for a 1,000+ person hackathon at{" "}
-            <span className="font-semibold">HackDavis</span>, engineered a local
-            LLM agent stack at{" "}
-            <span className="font-semibold">Tech Equity&apos;s AI Summit</span>, and
-            built the core of StenoStudy at{" "}
-            <span className="font-semibold">Icarus Development</span> and a lot more.
+            I&apos;m a software engineer in the Bay Area who likes turning ideas into shipped
+            products. I graduated from UC Davis in December 2026 with a B.S. in Computer Science
+            and a minor in Technology Management.
+          </p>
+          <p>
+            Most of what I build is AI. <span className="font-semibold">Signal</span>, my Chrome
+            extension powered by TinyFish agents, has 50+ live users. I also built the core of{" "}
+            <span className="font-semibold">StenoStudy</span>, which CourseAssist later acquired.
           </p>
           <p>
             Outside of code, I&apos;m usually on a soccer or cricket field, at the
@@ -37,65 +69,31 @@ const About = () => {
             fun that keeps my work interesting.
           </p>
         </div>
+        <Currently />
+      </Reveal>
 
-        <div className="grid grid-cols-4 grid-rows-3 gap-3 h-[380px] md:h-[420px]">
-          <div className="relative col-start-1 col-span-2 row-start-1 row-span-2 rounded-xl overflow-hidden">
-            <Image
-              src={Picture1}
-              alt="Vietnam1"
-              fill
-              sizes="(max-width: 768px) 50vw, 25vw"
-              className="object-cover hover:scale-105 transition-transform duration-300"
-            />
-          </div>
-          <div className="relative col-start-3 col-span-1 row-start-1 row-span-1 rounded-xl overflow-hidden">
-            <Image
-              src={Picture2}
-              alt="Grad"
-              fill
-              sizes="(max-width: 768px) 25vw, 12vw"
-              className="object-cover hover:scale-105 transition-transform duration-300"
-            />
-          </div>
-          <div className="relative col-start-4 col-span-1 row-start-1 row-span-2 rounded-xl overflow-hidden">
-            <Image
-              src={Picture3}
-              alt="Cluster Win"
-              fill
-              sizes="(max-width: 768px) 25vw, 12vw"
-              className="object-cover hover:scale-105 transition-transform duration-300"
-            />
-          </div>
-          <div className="relative col-start-3 col-span-1 row-start-2 row-span-1 rounded-xl overflow-hidden">
-            <Image
-              src={Picture4}
-              alt="As a kid"
-              fill
-              sizes="(max-width: 768px) 25vw, 12vw"
-              className="object-cover hover:scale-105 transition-transform duration-300"
-            />
-          </div>
-          <div className="relative col-start-1 col-span-2 row-start-3 row-span-1 rounded-xl overflow-hidden">
-            <Image
-              src={Picture5}
-              alt="Portrait"
-              fill
-              sizes="(max-width: 768px) 50vw, 25vw"
-              className="object-cover hover:scale-105 transition-transform duration-300"
-            />
-          </div>
-          <div className="relative h-50 col-start-3 col-span-2 row-start-3 row-span-1 rounded-xl overflow-hidden">
-            <Image
-              src={Picture6}
-              alt="Grad"
-              fill
-              sizes="(max-width: 768px) 50vw, 25vw"
-              className="object-cover hover:scale-105 transition-transform duration-300"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
+      <Reveal className="mt-12">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
+          {PHOTOS.map(({ image, caption, alt, position }) => (
+            <li key={caption}>
+              <figure>
+                <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-surface">
+                  <Image
+                    src={image}
+                    alt={alt}
+                    fill
+                    sizes="(min-width: 1024px) 180px, (min-width: 640px) 33vw, 50vw"
+                    style={{ objectPosition: position }}
+                    className="object-cover transition-transform duration-300 motion-safe:hover:scale-105"
+                  />
+                </div>
+                <figcaption className="mt-2 text-sm leading-snug text-muted">{caption}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+    </Section>
   );
 };
 

@@ -1,4 +1,5 @@
 import { CAESAR_INSTRUCTIONS } from "@/lib/caesar-profile";
+import { stripDashes } from "@/lib/caesar-voice";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -103,7 +104,7 @@ export async function POST(request: Request) {
     const content = result.choices?.[0]?.message?.content;
     if (typeof content !== "string" || !content.trim() || content.length > 4000 ||
         result.choices?.[0]?.finish_reason !== "stop") throw new Error("Invalid answer");
-    return reply({ message: content.trim() });
+    return reply({ message: stripDashes(content) });
   } catch {
     // Never log prompts, API keys, provider errors, or conversation content.
     return reply({ error: "I'm having trouble answering right now. Please try again shortly." }, 503);

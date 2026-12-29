@@ -1,0 +1,109 @@
+{
+  "sha256": "548fc02541d0983a9210b090ef09188ab48b24d71c4c0f7f7707f27cc113ce6e",
+  "links": [
+    {
+      "href": "mailto:maanithshah1@gmail.com",
+      "text": "maanithshah1@gmail.com",
+      "left": 25.43,
+      "top": 6.52,
+      "width": 19.36,
+      "height": 1.45
+    },
+    {
+      "href": "http://github.com/maanitshah25",
+      "text": "github.com/maanitshah25",
+      "left": 46.12,
+      "top": 6.52,
+      "width": 18.7,
+      "height": 1.45
+    },
+    {
+      "href": "https://www.linkedin.com/in/maanit-shah/",
+      "text": "https://www.linkedin.com/in/maanit-shah/",
+      "left": 66.16,
+      "top": 6.52,
+      "width": 29.5,
+      "height": 1.45
+    },
+    {
+      "href": "https://maanitshah.vercel.app/",
+      "text": "Portfolio",
+      "left": 88.79,
+      "top": 53.67,
+      "width": 8.73,
+      "height": 1.89
+    },
+    {
+      "href": "https://github.com/ASAI-UCD/asai-dashboard/tree/main",
+      "text": "Github",
+      "left": 60.55,
+      "top": 56.6,
+      "width": 4.81,
+      "height": 1.45
+    },
+    {
+      "href": "https://strydes-dashboard.vercel.app/auth?next=%2F",
+      "text": "App",
+      "left": 66.72,
+      "top": 56.6,
+      "width": 2.91,
+      "height": 1.45
+    },
+    {
+      "href": "https://github.com/maanitshah25/signal.git",
+      "text": "Github",
+      "left": 47.03,
+      "top": 64.12,
+      "width": 4.81,
+      "height": 1.45
+    },
+    {
+      "href": "https://chromewebstore.google.com/detail/signal-%E2%80%93-research-intelli/lenefecgbhdddenbmhhecppicjcbkpjb",
+      "text": "Chrome Extension",
+      "left": 53.21,
+      "top": 64.12,
+      "width": 13.44,
+      "height": 1.45
+    },
+    {
+      "href": "https://github.com/maanitshah25/studyspace",
+      "text": "Github",
+      "left": 36.16,
+      "top": 69.81,
+      "width": 4.81,
+      "height": 1.45
+    },
+    {
+      "href": "https://github.com/maanitshah25/Fomo",
+      "text": "Github",
+      "left": 55.5,
+      "top": 75.51,
+      "width": 4.81,
+      "height": 1.45
+    },
+    {
+      "href": "https://drive.google.com/file/d/1qZ3Q-2DpICD_OnL78byVQx5LhewqqSjn/view",
+      "text": "Certificate",
+      "left": 50.35,
+      "top": 91.91,
+      "width": 7.35,
+      "height": 1.45
+    },
+    {
+      "href": "https://drive.google.com/file/d/1B0z3znkoGPXBmTr56LWnkKhml7t9jrrt/view?usp=sharing",
+      "text": "Certificate",
+      "left": 44.99,
+      "top": 93.58,
+      "width": 7.35,
+      "height": 1.45
+    },
+    {
+      "href": "https://drive.google.com/file/d/1fX0Q34bq7Rqui02sSk6YAdLlPOjsDX8F/view?usp=drive_link",
+      "text": "Certificate",
+      "left": 44.53,
+      "top": 95.25,
+      "width": 7.35,
+      "height": 1.45
+    }
+  ]
+}
