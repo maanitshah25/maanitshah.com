@@ -183,7 +183,7 @@ PHASE 2 — Hero one-line intro
   "Hey, I'm Maanit Shah", display headline "Software engineer building AI
   products — from local LLM agents to athlete-performance tools.", subline
   "UC Davis Computer Science '26 · Bay Area · open to SWE / AI Engineer /
-  Forward Deployed roles from Jan 2027.", keep "Compiling ideas into
+  Forward Deployed roles.", keep "Compiling ideas into
   impact." as a small italic signature. CTAs: "See my work", "Resume",
   "Ask Caesar" (opens CaesarChat via custom event). Keep the portrait with
   gradient ring; add subtle hover tilt, reduced-motion safe. One h1 only.
@@ -255,8 +255,7 @@ flag it instead of silently "fixing" it.
 
 APPROVED FACTS (only claims you may publish)
 - UC Davis B.S. CS (Tech Management minor), graduated Dec 2026; Bay Area,
-  open to relocate; entry-level SWE/AI Engineer/Forward Deployed/Frontend
-  from Jan 2027.
+  open to relocate; entry-level SWE/AI Engineer/Forward Deployed/Frontend.
 - HackDavis sponsorship Director: 1,000+ attendees, ~$27,000 raised,
   10–12 sponsors incl. Anthropic/Figma/Reconstruct; personally closed them.
 - TechEquity AI Systems Engineer: LLM benchmark harness (qwen3:8b primary,
