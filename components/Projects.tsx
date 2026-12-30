@@ -9,7 +9,9 @@ import StudySpaceDemo from "./demos/StudySpaceDemo";
 import SignalDemo from "./demos/SignalDemo";
 import FomoDemo from "./demos/FomoDemo";
 import StrawDemo from "./demos/StrawDemo";
+import AsaiDemo from "./demos/AsaiDemo";
 import ScheduleBoard from "./ScheduleBoard";
+import RecoveryBoard from "./RecoveryBoard";
 import StudySpace from "../public/studyspace-new.webp";
 import Marketplace from "../public/Marketplace.webp";
 import FOMO from "../public/fomo-new.webp";
@@ -41,26 +43,6 @@ const Cover = ({ image, alt }: { image: StaticImageData; alt: string }) => (
   />
 );
 
-const LANES = [0, 1, 2, 3, 4, 5];
-
-const TrackLanes = () => (
-  <svg viewBox="0 0 560 384" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden="true">
-    {LANES.map((lane) => (
-      <rect
-        key={lane}
-        x={50 + lane * 24}
-        y={32 + lane * 24}
-        width={460 - lane * 48}
-        height={320 - lane * 48}
-        rx={160 - lane * 24}
-        fill="none"
-        stroke={lane === 2 ? "var(--muted)" : "var(--line)"}
-        strokeWidth={lane === 2 ? 3 : 2}
-      />
-    ))}
-  </svg>
-);
-
 const PROJECTS: ProjectItem[] = [
   {
     title: "Straw",
@@ -78,8 +60,9 @@ const PROJECTS: ProjectItem[] = [
     description:
       "An athlete-performance platform I'm building, currently working with track & football teams and piloting with test athletes.",
     status: "Building",
-    tags: ["TypeScript", "React", "Supabase", "Python"],
-    cover: <TrackLanes />,
+    tags: ["TypeScript", "React", "Supabase", "Python", "Garmin API", "COROS API"],
+    cover: <RecoveryBoard />,
+    demo: { note: "Demo · sample data", content: <AsaiDemo /> },
   },
   {
     title: "Signal",
