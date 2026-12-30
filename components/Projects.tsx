@@ -33,13 +33,13 @@ type ProjectItem = {
   demo?: { note: string; content: ReactNode };
 };
 
-const Cover = ({ image, alt, position = "object-center" }: { image: StaticImageData; alt: string; position?: string }) => (
+const Cover = ({ image, alt }: { image: StaticImageData; alt: string }) => (
   <Image
     src={image}
     alt={alt}
     fill
     sizes="(max-width: 768px) 100vw, 560px"
-    className={`object-cover ${position} transition-transform duration-300 motion-safe:group-hover:scale-[1.03]`}
+    className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.03]"
   />
 );
 
@@ -48,7 +48,7 @@ const PROJECTS: ProjectItem[] = [
     title: "Straw",
     role: "Founding Lead AI Engineer",
     description:
-      "Shift scheduling for hourly teams, built with a UC Davis campus department. AI proposes changes, managers confirm.",
+      "Shift scheduling for hourly teams, built with UC Davis campus departments. AI proposes changes, managers confirm.",
     status: "Building",
     statusNote: "Piloting across 3 clients",
     tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "PostgreSQL", "Prisma"],
@@ -61,13 +61,7 @@ const PROJECTS: ProjectItem[] = [
       "An athlete-performance platform I'm building, currently working with track & football teams and piloting with test athletes.",
     status: "Building",
     tags: ["TypeScript", "React", "Supabase", "Python", "Garmin API", "COROS API"],
-    cover: (
-      <Cover
-        image={Asai}
-        alt="ASAI's team trends screen, with athletes by status per day above a heart rate variability chart"
-        position="object-left-top"
-      />
-    ),
+    cover: <Cover image={Asai} alt="ASAI's team readiness dashboard on a laptop" />,
     demo: { note: "Demo · sample data", content: <AsaiDemo /> },
   },
   {
