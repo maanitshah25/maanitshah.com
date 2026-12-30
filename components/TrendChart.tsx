@@ -1,7 +1,7 @@
 import { DAYS, type Series, plot } from "@/lib/asai-demo";
 
 // Decorative: whoever uses it describes the readings in words.
-const TrendChart = ({ series, label = false }: { series: Series; label?: boolean }) => {
+const TrendChart = ({ series }: { series: Series }) => {
   const { band, points } = plot(series);
   const last = points[points.length - 1];
 
@@ -12,11 +12,6 @@ const TrendChart = ({ series, label = false }: { series: Series; label?: boolean
           className="absolute inset-x-0 border-y border-dashed border-muted bg-line opacity-60"
           style={{ top: `${band.top}%`, height: `${band.height}%` }}
         />
-        {label && (
-          <span className="absolute left-1.5 text-[11px] leading-none text-muted" style={{ top: `calc(${band.top}% + 6px)` }}>
-            Usual range
-          </span>
-        )}
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
           <polyline
             points={points.map(({ x, y }) => `${x},${y}`).join(" ")}

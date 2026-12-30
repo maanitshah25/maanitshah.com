@@ -11,7 +11,7 @@ import FomoDemo from "./demos/FomoDemo";
 import StrawDemo from "./demos/StrawDemo";
 import AsaiDemo from "./demos/AsaiDemo";
 import ScheduleBoard from "./ScheduleBoard";
-import RecoveryBoard from "./RecoveryBoard";
+import Asai from "../public/asai.webp";
 import StudySpace from "../public/studyspace-new.webp";
 import Marketplace from "../public/Marketplace.webp";
 import FOMO from "../public/fomo-new.webp";
@@ -33,13 +33,13 @@ type ProjectItem = {
   demo?: { note: string; content: ReactNode };
 };
 
-const Cover = ({ image, alt }: { image: StaticImageData; alt: string }) => (
+const Cover = ({ image, alt, position = "object-center" }: { image: StaticImageData; alt: string; position?: string }) => (
   <Image
     src={image}
     alt={alt}
     fill
     sizes="(max-width: 768px) 100vw, 560px"
-    className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.03]"
+    className={`object-cover ${position} transition-transform duration-300 motion-safe:group-hover:scale-[1.03]`}
   />
 );
 
@@ -61,7 +61,13 @@ const PROJECTS: ProjectItem[] = [
       "An athlete-performance platform I'm building, currently working with track & football teams and piloting with test athletes.",
     status: "Building",
     tags: ["TypeScript", "React", "Supabase", "Python", "Garmin API", "COROS API"],
-    cover: <RecoveryBoard />,
+    cover: (
+      <Cover
+        image={Asai}
+        alt="ASAI's team trends screen, with athletes by status per day above a heart rate variability chart"
+        position="object-left-top"
+      />
+    ),
     demo: { note: "Demo · sample data", content: <AsaiDemo /> },
   },
   {
