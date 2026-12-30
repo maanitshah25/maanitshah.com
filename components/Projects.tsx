@@ -63,6 +63,24 @@ const TrackLanes = () => (
 
 const PROJECTS: ProjectItem[] = [
   {
+    title: "Straw",
+    role: "Founding Lead AI Engineer",
+    description:
+      "Workforce scheduling for hourly teams, built with a UC Davis campus department. Managers build and publish shifts, staff pick up open shifts and request coverage, and an AI assistant proposes schedule changes that a manager confirms before anything is applied.",
+    status: "Building",
+    tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "PostgreSQL", "Prisma"],
+    cover: <ScheduleBoard />,
+    demo: { note: "Demo · sample data", content: <StrawDemo /> },
+  },
+  {
+    title: "ASAI",
+    description:
+      "An athlete-performance platform I'm building, currently working with track & football teams and piloting with test athletes.",
+    status: "Building",
+    tags: [],
+    cover: <TrackLanes />,
+  },
+  {
     title: "Signal",
     description:
       "A Chrome sidebar extension that tracks researchers and labs, using TinyFish AI agents to surface new publications.",
@@ -93,29 +111,11 @@ const PROJECTS: ProjectItem[] = [
     demo: { note: "Demo · sample events, not real listings", content: <FomoDemo /> },
   },
   {
-    title: "ASAI",
-    description:
-      "An athlete-performance platform I'm building, currently working with track & football teams and piloting with test athletes.",
-    status: "Building",
-    tags: [],
-    cover: <TrackLanes />,
-  },
-  {
     title: "Aggie Marketplace",
     description: "A marketplace that makes buying and selling items among UC Davis students easy and efficient.",
     tags: ["App Development"],
     github: "https://github.com/maanitshah25/marketplace",
     cover: <Cover image={Marketplace} alt="Aggie Marketplace's login screen on a phone" />,
-  },
-  {
-    title: "Straw",
-    role: "Founding Lead AI Engineer",
-    description:
-      "Workforce scheduling for hourly teams, built with a UC Davis campus department. Managers build and publish shifts, staff pick up open shifts and request coverage, and an AI assistant proposes schedule changes that a manager confirms before anything is applied.",
-    status: "Building",
-    tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "PostgreSQL", "Prisma"],
-    cover: <ScheduleBoard />,
-    demo: { note: "Demo · sample data", content: <StrawDemo /> },
   },
 ];
 
