@@ -6,7 +6,7 @@ export const maxDuration = 30;
 
 type Message = { role: "user" | "assistant"; content: string };
 const MAX_BODY_BYTES = 24_000;
-const PRIVATE_QUESTION = /\b(salar(?:y|ies)|compensation|net worth|phone|mobile number|address|family|parents?|mother|father|siblings?|brother|sister|wife|husband|girlfriend|boyfriend|relationships?|dating|married|marriage|password|secret|medical|health records|personal email)\b|\b(where does he live|where is he now|current location|where is he living)\b/i;
+const PRIVATE_QUESTION = /\b(salar(?:y|ies)|compensation|net worth|phone|mobile number|(?<!\be-?mail )address|family|parents?|mother|father|siblings?|brother|sister|wife|husband|girlfriend|boyfriend|relationships?|dating|married|marriage|password|secret|medical|health records|personal email)\b|\b(where does he live|where is he now|current location|where is he living)\b/i;
 const PRIVATE_REPLY = "I can't share private details about him. I can tell you about his work or interests, though.";
 
 // Best-effort per-instance throttle, without storing IPs or conversations.
