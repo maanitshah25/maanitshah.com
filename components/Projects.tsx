@@ -66,8 +66,9 @@ const PROJECTS: ProjectItem[] = [
     title: "Straw",
     role: "Founding Lead AI Engineer",
     description:
-      "Workforce scheduling for hourly teams, built with a UC Davis campus department. Managers build and publish shifts, staff pick up open shifts and request coverage, and an AI assistant proposes schedule changes that a manager confirms before anything is applied.",
+      "Shift scheduling for hourly teams, built with a UC Davis campus department. AI proposes changes, managers confirm.",
     status: "Building",
+    statusNote: "Piloting across 3 clients",
     tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "PostgreSQL", "Prisma"],
     cover: <ScheduleBoard />,
     demo: { note: "Demo · sample data", content: <StrawDemo /> },
@@ -77,7 +78,7 @@ const PROJECTS: ProjectItem[] = [
     description:
       "An athlete-performance platform I'm building, currently working with track & football teams and piloting with test athletes.",
     status: "Building",
-    tags: [],
+    tags: ["TypeScript", "React", "Supabase", "Python"],
     cover: <TrackLanes />,
   },
   {
@@ -113,7 +114,7 @@ const PROJECTS: ProjectItem[] = [
   {
     title: "Aggie Marketplace",
     description: "A marketplace that makes buying and selling items among UC Davis students easy and efficient.",
-    tags: ["App Development"],
+    tags: ["React Native", "Expo", "Firebase"],
     github: "https://github.com/maanitshah25/marketplace",
     cover: <Cover image={Marketplace} alt="Aggie Marketplace's login screen on a phone" />,
   },
