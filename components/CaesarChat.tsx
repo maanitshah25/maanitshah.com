@@ -9,6 +9,7 @@ import { CAESAR_OPEN_EVENT, CaesarOpenDetail } from "@/lib/caesar-events";
 type Message = { role: "user" | "assistant"; content: string };
 const suggestions = ["What is Maanit currently working on?", "Where did Maanit grow up?", "What is Maanit passionate about?"];
 const approvedLinks = new Set([
+  "maanithshah1@gmail.com",
   "https://www.linkedin.com/in/maanit-shah",
   "https://www.instagram.com/_maanitshah",
   "https://github.com/maanitshah25",
@@ -16,9 +17,9 @@ const approvedLinks = new Set([
 ]);
 
 function MessageText({ text }: { text: string }) {
-  return text.split(/(https:\/\/[^\s<>]+[^\s<>.,!?)])/g).map((part, index) =>
+  return text.split(/(https:\/\/[^\s<>]+[^\s<>.,!?)]|maanithshah1@gmail\.com)/g).map((part, index) =>
     approvedLinks.has(part) ? (
-      <a key={index} href={part} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{part}</a>
+      <a key={index} href={part.includes("@") ? `mailto:${part}` : part} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{part}</a>
     ) : <span key={index}>{part}</span>);
 }
 

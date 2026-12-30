@@ -16,7 +16,7 @@ const display = Newsreader({
 
 const title = "Maanit Shah | Software Engineer building AI products";
 const description =
-  "Software engineer building AI products, from local LLM agents to athlete-performance tools. UC Davis Computer Science '26, open to roles from January 2027.";
+  "Software engineer building AI products, from local LLM agents to athlete-performance tools. UC Davis Computer Science '26, open to SWE, AI Engineer and Forward Deployed roles.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

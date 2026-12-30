@@ -9,9 +9,9 @@ const ITEMS = [
   },
   {
     name: "ASAI",
-    text: "An athlete-performance platform I'm building, currently piloting with track & football teams and test athletes.",
+    text: "An athlete-performance platform I'm building, currently working with track & football teams and piloting with test athletes.",
   },
-  { name: "Straw", text: "Something new. More when it's ready." },
+  { name: "Straw", text: "Founding Lead AI Engineer." },
   { name: "Open to", text: "SWE / AI Engineer / Forward Deployed roles." },
 ];
 
@@ -22,7 +22,7 @@ const Currently = () => (
         Currently
       </h3>
       <p className="text-sm text-muted">
-        <time dateTime="2026-12">December 2026</time>
+        <time dateTime="2027-01">January 2027</time>
       </p>
     </div>
     <dl className="mt-3 divide-y divide-line">
