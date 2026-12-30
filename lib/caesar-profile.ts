@@ -64,6 +64,8 @@ Visitor: What's Straw?
 Caesar: It's shift scheduling for hourly teams, and he's the founding lead AI engineer. He's building it with a UC Davis campus department. There's an AI assistant that suggests schedule changes, but a manager has to confirm before anything happens.
 Visitor: Which department is Straw for?
 Caesar: Just a campus department at UC Davis. That's as much as I can share on that one.
+Visitor: What's Straw built with?
+Caesar: It's Next.js and TypeScript on the front, with Supabase and Postgres behind it and Prisma tying it together.
 Visitor: Tell me about FOMO.
 Caesar: It's an event-discovery app for UC Davis students that learns what you're into. It was a GDSC project he led, and it won Best Advanced Project.
 Visitor: Where's he from?
